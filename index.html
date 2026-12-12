@@ -234,6 +234,11 @@
       color: #9a3412;
       border: 1px solid #f5c3b1;
     }
+    .btn-skip {
+      background: var(--amber-soft);
+      color: #92400e;
+      border: 1px solid #f7d58b;
+    }
     .btn-ghost {
       background: #fff;
       color: var(--muted);
@@ -382,11 +387,17 @@
       background: var(--pine-soft);
       color: var(--pine-dark);
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       user-select: none;
     }
-    .checkbox-card input { width: 17px; height: 17px; accent-color: var(--pine); }
+    .checkbox-card.variety {
+      background: var(--sky-soft);
+      border-color: #b5d9f7;
+      color: #0c4a6e;
+    }
+    .checkbox-card input { width: 17px; height: 17px; accent-color: var(--pine); flex-shrink: 0; }
+    .checkbox-card.variety input { accent-color: var(--sky); }
 
     details.skip-box {
       margin-top: 14px;
@@ -783,7 +794,7 @@
           <div class="step-num">1</div>
           <div>
             <strong>Pick Your Week, Days Free &amp; Filters</strong>
-            <span>Choose a start date (up to 15 days out) and which days of the week you’re free. Filter for dogs, difficulty, mileage, or trails you hiked recently.</span>
+            <span>Choose a start date (up to 15 days out) and which days of the week you’re free. Filter for dogs, difficulty, mileage, or Variety Mode.</span>
           </div>
         </div>
 
@@ -798,19 +809,19 @@
         <div class="step-box step-3">
           <div class="step-num">3</div>
           <div>
-            <strong>Check Top 2, Weather &amp; Conditions</strong>
-            <span>Click <em>Find Top 2 Hikes</em> for best hike + day picks, daylight/wind-chill stats, local alerts, and 1-click links to COTREX, AllTrails &amp; the map.</span>
+            <strong>Compare Picks &amp; Rotate Trails</strong>
+            <span>Click <em>Find Top 2 Hikes</em> for best hike + day picks. Already hiked one? Click <em>✓ Done / Skip</em> right on the card to promote the next trail immediately.</span>
           </div>
         </div>
       </div>
 
       <details class="scoring-help">
-        <summary>ℹ️ How are the 0–100 weather scores calculated?</summary>
+        <summary>ℹ️ How are the 0–100 weather scores &amp; Variety Mode calculated?</summary>
         <ul class="scoring-list">
+          <li><strong>Calibrated Scale &amp; Ideal Tie-Breaker:</strong> Starts from a balanced base (82) so trails don’t pile up at 100. Ties favor dry skies, closeness to 62°F, and lighter wind.</li>
           <li><strong>Temperature, Wind Chill &amp; Shade:</strong> Favors 52–72°F; penalizes hot (&gt;82°F) unshaded plains trails and freezing/wind-chilled high peaks.</li>
-          <li><strong>Wind Shelter:</strong> Strong Front Range gusts penalize exposed trails (Paint Mines, Mount Herman) while sheltered canyons score higher.</li>
-          <li><strong>Rain, Snow &amp; Storms:</strong> Uses exact trailhead elevation forecasts plus thunderstorm warnings on exposed ridges.</li>
-          <li><strong>Mud &amp; Canyon Ice Check:</strong> Checks the <em>prior 3 days</em> of rain/snow to flag muddy dirt/clay trails or winter ice in shaded canyons.</li>
+          <li><strong>Rain, Wind &amp; Mud/Ice Check:</strong> Uses elevation-adjusted forecasts plus the <em>prior 3 days</em> of rain/snow to flag muddy dirt/clay trails or shaded canyon ice.</li>
+          <li><strong>Variety Mode:</strong> Pairs the #1 overall trail with the highest-scoring trail from the opposite elevation band (Foothills &lt; 7,500 ft vs. Mountain ≥ 7,500 ft) when conditions are good.</li>
         </ul>
       </details>
     </details>
@@ -862,6 +873,11 @@
         <label class="checkbox-card">
           <input id="dogFilter" type="checkbox" />
           <span>🐾 Bringing a dog?</span>
+        </label>
+
+        <label class="checkbox-card variety" title="Pairs #1 overall with the best contrasting elevation zone (Foothills vs. Mountain) for #2">
+          <input id="varietyMode" type="checkbox" checked />
+          <span>🌲 Variety Mode (mix Foothills &amp; Mtn)</span>
         </label>
 
         <div class="form-group" style="margin-bottom: 0;">
@@ -940,7 +956,7 @@
               <th>Best Day</th>
               <th>Forecast (Feels Like)</th>
               <th>Key Weather Note</th>
-              <th>Map</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="leaderboardBody"></tbody>
@@ -982,6 +998,7 @@
 
     let hikesData = [];
     let skippedIds = new Set();
+    let lastFetchData = null;
     let map = null;
     let markersLayer = null;
     let markerById = new Map();
@@ -995,6 +1012,7 @@
     const presetAnyDay = document.getElementById("presetAnyDay");
     const presetWeekends = document.getElementById("presetWeekends");
     const dogFilter = document.getElementById("dogFilter");
+    const varietyMode = document.getElementById("varietyMode");
     const maxDifficulty = document.getElementById("maxDifficulty");
     const maxMiles = document.getElementById("maxMiles");
     const skipGrid = document.getElementById("skipGrid");
@@ -1119,6 +1137,15 @@
       return set;
     }
 
+    function compareWeatherDay(a, b) {
+      if (b.rawScore !== a.rawScore) return b.rawScore - a.rawScore;
+      if (a.precip !== b.precip) return a.precip - b.precip;
+      const idealDiffA = Math.abs(a.tMax - 62);
+      const idealDiffB = Math.abs(b.tMax - 62);
+      if (Math.abs(idealDiffA - idealDiffB) > 0.5) return idealDiffA - idealDiffB;
+      return a.gusts - b.gusts;
+    }
+
     function initMap() {
       if (typeof L === "undefined") {
         document.getElementById("trailMap").innerHTML =
@@ -1151,19 +1178,30 @@
       markersLayer = L.layerGroup().addTo(map);
     }
 
-    function renderMapMarkers(rankedItems = null) {
+    function renderMapMarkers(rankedItems = null, top2Items = null) {
       if (!map || !markersLayer) return;
       markersLayer.clearLayers();
       markerById.clear();
 
+      const pick1Id = top2Items?.[0] ? String(top2Items[0].hike.id) : null;
+      const pick2Id = top2Items?.[1] ? String(top2Items[1].hike.id) : null;
+
       const bounds = [];
       const itemsToPlot = rankedItems
-        ? rankedItems.map((r, i) => ({ hike: r.hike, bestDay: r.bestDay, rank: i + 1 }))
-        : hikesData.filter(h => h.lat !== null && h.lon !== null).map(h => ({ hike: h, bestDay: null, rank: null }));
+        ? rankedItems.map((r, i) => {
+            const idStr = String(r.hike.id);
+            let pickRank = null;
+            if (idStr === pick1Id) pickRank = 1;
+            else if (idStr === pick2Id) pickRank = 2;
+            return { hike: r.hike, bestDay: r.bestDay, pickRank, listRank: i + 1 };
+          })
+        : hikesData
+            .filter(h => h.lat !== null && h.lon !== null)
+            .map(h => ({ hike: h, bestDay: null, pickRank: null, listRank: null }));
 
       const coordCount = new Map();
 
-      itemsToPlot.forEach(({ hike, bestDay, rank }) => {
+      itemsToPlot.forEach(({ hike, bestDay, pickRank, listRank }) => {
         const key = `${hike.lat.toFixed(4)},${hike.lon.toFixed(4)}`;
         const dupIdx = coordCount.get(key) || 0;
         coordCount.set(key, dupIdx + 1);
@@ -1174,11 +1212,11 @@
         let size = 24;
         let label = String(hike.id);
 
-        if (rank === 1) {
+        if (pickRank === 1) {
           pinClass = "rank-1";
           size = 34;
           label = "#1";
-        } else if (rank === 2) {
+        } else if (pickRank === 2) {
           pinClass = "rank-2";
           size = 34;
           label = "#2";
@@ -1205,9 +1243,10 @@
              </div>`
           : "";
 
+        const rankPrefix = pickRank ? `Pick #${pickRank} • ` : (listRank ? `#${listRank} ` : "");
         const popupHtml = `
           <div style="min-width:225px; font-family:-apple-system,sans-serif; font-size:13px;">
-            <strong style="color:#11402e; font-size:14px;">${rank ? `#${rank} ` : ""}${escapeHtml(hike.name)}</strong><br/>
+            <strong style="color:#11402e; font-size:14px;">${rankPrefix}${escapeHtml(hike.name)}</strong><br/>
             <span style="color:#526773;">${escapeHtml(hike.area)} • ${hike.elevFt ? hike.elevFt.toLocaleString() + " ft" : ""} • ${hike.miles} mi</span>
             ${weatherLine}
             <div style="margin-top:7px; display:flex; flex-wrap:wrap; gap:8px;">
@@ -1218,7 +1257,7 @@
           </div>
         `;
 
-        const marker = L.marker([lat, lon], { icon, zIndexOffset: rank === 1 ? 1000 : rank === 2 ? 900 : 0 })
+        const marker = L.marker([lat, lon], { icon, zIndexOffset: pickRank === 1 ? 1000 : pickRank === 2 ? 900 : 0 })
           .bindPopup(popupHtml)
           .addTo(markersLayer);
 
@@ -1240,6 +1279,17 @@
         map.flyTo([entry.lat, entry.lon], 13, { duration: 0.7 });
         entry.marker.openPopup();
       }, 280);
+    }
+
+    function skipHikeFromResults(hikeId) {
+      const key = String(hikeId);
+      skippedIds.add(key);
+      saveSkipped();
+      renderSkipCheckboxes();
+      updateEligibleCount();
+      if (lastFetchData) {
+        applyVarietyAndRender();
+      }
     }
 
     function normalizeRow(raw, idx) {
@@ -1292,6 +1342,7 @@
 
     function loadHikes(rawRows, label, showCount = true) {
       hikesData = rawRows.map((r, i) => normalizeRow(r, i)).filter(h => h.name);
+      lastFetchData = null;
       const saved = loadSavedSkipped();
       const validIds = new Set(hikesData.map(h => String(h.id)));
       skippedIds = new Set([...saved].filter(id => validIds.has(id)));
@@ -1329,6 +1380,9 @@
           saveSkipped();
           skipCount.textContent = skippedIds.size;
           updateEligibleCount();
+          if (lastFetchData && cb.checked) {
+            applyVarietyAndRender();
+          }
         });
       });
       skipCount.textContent = skippedIds.size;
@@ -1386,7 +1440,8 @@
     }
 
     function scoreHikeDay(hike, daily, dayIdx, snowInchesArr) {
-      let score = 100;
+      // Base 82 so top conditions hit 100 naturally without saturating/flattening scores
+      let score = 82;
       const pos = [];
       const neg = [];
       const alerts = [];
@@ -1426,42 +1481,44 @@
       const dow = dateObj.getDay();
       const isWeekend = dow === 0 || dow === 6;
 
-      // 1. Temperature & Feels-Like scoring
+      // 1. Temperature & Feels-Like scoring (balanced across shade profiles)
       if (tMax >= 52 && tMax <= 72) {
         score += 8;
         pos.push(`Ideal daytime high (${Math.round(tMax)}°F)`);
       } else if (tMax >= 42 && tMax < 52) {
         if (isExposed && precipProb < 30 && gusts < 22) {
-          score += 3;
+          score += 2;
           pos.push(`Crisp, pleasant sun-exposed temps (${Math.round(tMax)}°F)`);
+        } else if (!isShaded && precipProb < 30 && gusts < 22) {
+          pos.push(`Crisp hiking temps (${Math.round(tMax)}°F)`);
         } else {
-          score -= 4;
+          score -= 2;
           neg.push(`Chilly high (${Math.round(tMax)}°F)`);
         }
       } else if (tMax >= 32 && tMax < 42) {
-        const penalty = isShaded ? 14 : (isExposed && precipProb < 25 && gusts < 18 ? 6 : 10);
+        const penalty = isShaded ? 10 : (isExposed && precipProb < 25 && gusts < 18 ? 5 : 7);
         score -= penalty;
         neg.push(`Cold daytime temps (${Math.round(tMax)}°F, feels like ${Math.round(appMax)}°F)`);
       } else if (tMax < 32) {
-        score -= 22 + Math.round((32 - tMax) * 0.9);
+        score -= 18 + Math.round((32 - tMax) * 0.85);
         neg.push(`Sub-freezing high (${Math.round(tMax)}°F, feels like ${Math.round(appMax)}°F)`);
       } else if (tMax > 72 && tMax <= 82) {
         if (isShaded || elev >= 8500) {
           score += 5;
           pos.push(`Comfortable escape from lower-elevation heat (${Math.round(tMax)}°F)`);
         } else if (isExposed) {
-          score -= 8;
+          score -= 7;
           neg.push(`Warm on unshaded terrain (${Math.round(tMax)}°F)`);
         }
       } else if (tMax > 82) {
         if (isExposed) {
-          score -= 20 + Math.round((tMax - 82) * 1.4);
+          score -= 18 + Math.round((tMax - 82) * 1.3);
           neg.push(`Hot with zero shade (${Math.round(tMax)}°F)`);
         } else if (isShaded) {
-          score -= 5;
+          score -= 4;
           pos.push(`Tree/canyon shade helps buffer ${Math.round(tMax)}°F heat`);
         } else {
-          score -= 12 + Math.round((tMax - 82) * 0.8);
+          score -= 10 + Math.round((tMax - 82) * 0.8);
           neg.push(`Hot afternoon conditions (${Math.round(tMax)}°F)`);
         }
       }
@@ -1473,16 +1530,16 @@
 
       // 2. Precipitation & storms
       if (precip >= 0.40 || snowIn >= 2.0) {
-        score -= 48;
+        score -= 44;
         neg.push(`Heavy precipitation forecast (${precip.toFixed(2)}" precip / ${snowIn.toFixed(1)}" snow)`);
       } else if (precip >= 0.15 || snowIn >= 0.5) {
-        score -= 32;
+        score -= 28;
         neg.push(`Rain or snow likely (${precipProb}% chance, ${precip.toFixed(2)}")`);
       } else if (precip >= 0.03 || precipProb >= 55) {
-        score -= 18;
+        score -= 16;
         neg.push(`Scattered showers possible (${precipProb}% chance)`);
       } else if (precipProb >= 30) {
-        score -= 8;
+        score -= 7;
         neg.push(`Moderate precip chance (${precipProb}%)`);
       } else {
         score += 6;
@@ -1501,52 +1558,51 @@
       // 3. Wind & Gusts
       if (gusts >= 40) {
         if (isShaded) {
-          score -= 12;
+          score -= 10;
           pos.push(`Canyon/forest offers shelter from ${Math.round(gusts)} mph regional gusts`);
         } else if (isExposed) {
-          score -= 34;
+          score -= 32;
           neg.push(`Severe gusts (${Math.round(gusts)} mph) on exposed terrain`);
         } else {
-          score -= 24;
+          score -= 22;
           neg.push(`Strong wind gusts (${Math.round(gusts)} mph)`);
         }
       } else if (gusts >= 28) {
         if (isShaded) {
-          score -= 3;
+          score -= 2;
           pos.push(`Sheltered from ${Math.round(gusts)} mph gusts`);
         } else if (isExposed) {
-          score -= 18;
+          score -= 16;
           neg.push(`Very gusty on exposed sections (${Math.round(gusts)} mph)`);
         } else {
-          score -= 10;
+          score -= 9;
           neg.push(`Breezy gusts (${Math.round(gusts)} mph)`);
         }
       } else if (gusts >= 20 && isExposed) {
-        score -= 7;
+        score -= 6;
         neg.push(`Noticeable wind on open trail (${Math.round(gusts)} mph gusts)`);
       } else if (gusts <= 15) {
         score += 4;
         pos.push(`Light winds (${Math.round(gusts)} mph gusts)`);
       }
 
-      // 4. Recent 3-day moisture -> Mud & Ice
+      // 4. Recent 3-day moisture -> Mud & Ice (no extra bonus for paved; avoiding mud penalty is enough)
       if (prevPrecip3d >= 0.35 || prevSnow3d >= 2.0) {
         if (isDirt) {
-          score -= 18;
+          score -= 14;
           neg.push(`High mud/slush risk from ${prevPrecip3d.toFixed(2)}" precip over prior 3 days`);
         } else if (isPaved) {
-          score += 5;
           pos.push(`Paved/gravel path stays clean despite recent moisture`);
         } else {
-          score -= 4;
+          score -= 2;
           pos.push(`Rocky/granite tread drains well after recent moisture`);
         }
       } else if (prevPrecip3d >= 0.12) {
         if (isDirt) {
-          score -= 9;
+          score -= 7;
           neg.push(`Possible muddy patches from prior 3-day moisture (${prevPrecip3d.toFixed(2)}")`);
-        } else if (isPaved) {
-          score += 2;
+        } else if (!isDirt) {
+          pos.push(`Firm trail surface handles recent moisture well`);
         }
       }
 
@@ -1554,7 +1610,7 @@
                       (isShaded && tMin <= 28 && (prevSnow3d >= 0.4 || prevPrecip3d >= 0.12 || month === 12 || month <= 3));
       if (iceRisk) {
         alerts.push("🧊 Ice / packed snow likely on trail");
-        if (elev >= 9500 && tMax < 40) score -= 6;
+        if (elev >= 9500 && tMax < 40) score -= 5;
       }
 
       // 5. Colorado Local Hiker Alerts (Passes, Parking, Gates, Canyon Ice, Altitude)
@@ -1571,9 +1627,11 @@
         alerts.push("🅿️ Popular weekend spot — arrive before 8:30 AM for parking");
       }
       if (nameLow.includes("crags") && (month === 12 || month <= 5)) {
+        score -= 8;
         alerts.push("🚧 FR 383 often gated Dec–May; verify winter road access");
       }
       if (nameLow.includes("rampart") && (month === 12 || month <= 4)) {
+        score -= 8;
         alerts.push("🚧 Rampart Range Rd has winter gate closures; check access");
       }
       if ((nameLow.includes("seven bridges") || nameLow.includes("st. mary") || nameLow.includes("helen hunt") || nameLow.includes("horsethief")) &&
@@ -1584,11 +1642,13 @@
         altAlerts.push(`⛰️ High altitude (${elev.toLocaleString()} ft) — hydrate & pace yourself`);
       }
 
-      const finalScore = Math.max(0, Math.min(100, Math.round(score)));
+      const rawScore = Math.round(score);
+      const finalScore = Math.max(0, Math.min(100, rawScore));
       return {
         date: daily.time[dayIdx],
         dow,
         score: finalScore,
+        rawScore,
         tMax,
         tMin,
         appMax,
@@ -1609,6 +1669,64 @@
         alerts,
         altAlerts
       };
+    }
+
+    function selectTop2Picks(activeRanked) {
+      if (activeRanked.length <= 1 || !varietyMode.checked) {
+        return activeRanked.slice(0, 2).map((item, idx) => ({
+          item,
+          badge: idx === 0 ? "🏆 #1 Best Hike This Week" : "🥈 #2 Runner-Up Pick"
+        }));
+      }
+
+      const first = activeRanked[0];
+      const firstIsMtn = (first.hike.elevFt ?? 7000) >= 7500;
+
+      // Find best hike from opposite elevation band (Foothills <7,500 ft vs Mountain >=7,500 ft)
+      const contrast = activeRanked.slice(1).find(r => {
+        const isMtn = (r.hike.elevFt ?? 7000) >= 7500;
+        return isMtn !== firstIsMtn && r.bestDay.score >= 50;
+      });
+
+      if (contrast) {
+        const contrastLabel = firstIsMtn
+          ? "🥈 #2 Best Foothills Contrast"
+          : "🥈 #2 Best Mountain Contrast";
+        return [
+          { item: first, badge: "🏆 #1 Best Hike This Week" },
+          { item: contrast, badge: contrastLabel }
+        ];
+      }
+
+      return activeRanked.slice(0, 2).map((item, idx) => ({
+        item,
+        badge: idx === 0 ? "🏆 #1 Best Hike This Week" : "🥈 #2 Runner-Up Pick"
+      }));
+    }
+
+    function applyVarietyAndRender() {
+      if (!lastFetchData) return;
+      const activeRanked = lastFetchData.allRanked.filter(r => !skippedIds.has(String(r.hike.id)));
+
+      if (activeRanked.length === 0) {
+        showBanner("warn", "All trails from this search are now skipped. Click 'Reset skipped' or run a new search.");
+        resultsSection.style.display = "none";
+        leaderboardCard.style.display = "none";
+        renderMapMarkers();
+        return;
+      }
+
+      if (lastFetchData.partialWindow) {
+        showBanner("warn", `Note: Part of your selected week falls outside the 15-day forecast horizon, so recommendations are scored across the available forecast days.`);
+      } else {
+        hideBanner();
+      }
+
+      const top2WithLabels = selectTop2Picks(activeRanked);
+      const top2Items = top2WithLabels.map(x => x.item);
+
+      renderResults(activeRanked, top2WithLabels);
+      renderMapMarkers(activeRanked, top2Items);
     }
 
     async function fetchWeatherAndRank() {
@@ -1694,12 +1812,7 @@
           const availableDays = dayResults.filter(d => d.isAllowed);
           if (availableDays.length === 0) return null;
 
-          const bestDay = [...availableDays].sort((a, b) => {
-            if (b.score !== a.score) return b.score - a.score;
-            if (a.precip !== b.precip) return a.precip - b.precip;
-            return b.tMax - a.tMax;
-          })[0];
-
+          const bestDay = [...availableDays].sort(compareWeatherDay)[0];
           return { hike, dayResults, bestDay };
         }).filter(Boolean);
 
@@ -1710,17 +1823,9 @@
           return;
         }
 
-        ranked.sort((a, b) => {
-          if (b.bestDay.score !== a.bestDay.score) return b.bestDay.score - a.bestDay.score;
-          return b.bestDay.tMax - a.bestDay.tMax;
-        });
-
-        if (partialWindow) {
-          showBanner("warn", `Note: Part of your selected week falls outside the 15-day forecast horizon, so recommendations are scored across the available forecast days.`);
-        }
-
-        renderResults(ranked);
-        renderMapMarkers(ranked);
+        ranked.sort((a, b) => compareWeatherDay(a.bestDay, b.bestDay));
+        lastFetchData = { allRanked: ranked, partialWindow };
+        applyVarietyAndRender();
       } catch (err) {
         console.error(err);
         showBanner("error", `Could not fetch weather data: ${err.message}. Check your internet connection and try again.`);
@@ -1730,14 +1835,12 @@
       }
     }
 
-    function renderResults(ranked) {
+    function renderResults(ranked, top2WithLabels) {
       resultsSection.style.display = "block";
       leaderboardCard.style.display = "block";
-      const top2 = ranked.slice(0, 2);
 
-      winnersGrid.innerHTML = top2.map((item, i) => {
+      winnersGrid.innerHTML = top2WithLabels.map(({ item, badge }, i) => {
         const { hike, bestDay, dayResults } = item;
-        const badgeLabel = i === 0 ? "🏆 #1 Best Hike This Week" : "🥈 #2 Runner-Up Pick";
 
         const reasonsHtml = [
           ...bestDay.pos.slice(0, 3).map(r => `<li class="pos">✓ ${escapeHtml(r)}</li>`),
@@ -1765,7 +1868,7 @@
           <article class="winner-card ${i === 1 ? 'second' : ''}">
             <div class="winner-banner">
               <div>
-                <span class="rank-badge">${badgeLabel}</span>
+                <span class="rank-badge">${escapeHtml(badge)}</span>
                 <h3 class="winner-title">${escapeHtml(hike.name)}</h3>
               </div>
               <div class="score-pill">
@@ -1803,8 +1906,9 @@
 
               <div class="quick-links">
                 <button class="btn btn-sm btn-map" type="button" onclick="focusHikeOnMap('${escapeHtml(hike.id)}')">📍 Show on Map</button>
-                <a class="btn btn-sm btn-link-green" href="${alltrailsUrl}" target="_blank" rel="noopener">🥾 AllTrails Reports ↗</a>
-                <a class="btn btn-sm btn-link-orange" href="https://trails.colorado.gov/" target="_blank" rel="noopener">🌲 COTREX Closures ↗</a>
+                <button class="btn btn-sm btn-skip" type="button" onclick="skipHikeFromResults('${escapeHtml(hike.id)}')" title="Hide this trail and show the next best pick">✓ Done / Skip</button>
+                <a class="btn btn-sm btn-link-green" href="${alltrailsUrl}" target="_blank" rel="noopener">🥾 AllTrails ↗</a>
+                <a class="btn btn-sm btn-link-orange" href="https://trails.colorado.gov/" target="_blank" rel="noopener">🌲 COTREX ↗</a>
                 <a class="btn btn-sm btn-ghost" href="${gmapsUrl}" target="_blank" rel="noopener">🧭 Directions ↗</a>
               </div>
 
@@ -1835,7 +1939,12 @@
             <td>${escapeHtml(formatDisplayDate(bestDay.date))}<br /><small style="color:var(--muted);">Sunset ${escapeHtml(bestDay.sunsetStr)}</small></td>
             <td>${bestDay.wmo.icon} ${Math.round(bestDay.tMax)}°/${Math.round(bestDay.tMin)}°F <small style="color:var(--muted);">(Feels ${Math.round(bestDay.appMax)}°)</small><br /><small style="color:var(--muted);">Gusts ${Math.round(bestDay.gusts)} mph • ${bestDay.precipProb}%</small></td>
             <td><small>${escapeHtml(note)}</small></td>
-            <td><button class="btn btn-sm btn-map" type="button" onclick="focusHikeOnMap('${escapeHtml(hike.id)}')">📍 Map</button></td>
+            <td>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button class="btn btn-sm btn-map" type="button" onclick="focusHikeOnMap('${escapeHtml(hike.id)}')">📍 Map</button>
+                <button class="btn btn-sm btn-skip" type="button" onclick="skipHikeFromResults('${escapeHtml(hike.id)}')" title="Skip trail">✓ Skip</button>
+              </div>
+            </td>
           </tr>
         `;
       }).join("");
@@ -1884,6 +1993,9 @@
       saveSkipped();
       renderSkipCheckboxes();
       updateEligibleCount();
+      if (lastFetchData) {
+        applyVarietyAndRender();
+      }
     });
 
     dropzone.addEventListener("click", () => fileInput.click());
@@ -1898,6 +2010,9 @@
 
     startDateInput.addEventListener("change", updateDateHint);
     dogFilter.addEventListener("change", updateEligibleCount);
+    varietyMode.addEventListener("change", () => {
+      if (lastFetchData) applyVarietyAndRender();
+    });
     maxDifficulty.addEventListener("change", updateEligibleCount);
     maxMiles.addEventListener("change", updateEligibleCount);
     runBtn.addEventListener("click", fetchWeatherAndRank);
