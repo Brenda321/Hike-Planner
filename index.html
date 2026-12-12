@@ -71,7 +71,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       box-shadow: 0 14px 30px rgba(18, 60, 47, 0.22);
     }
 
@@ -84,24 +84,124 @@
 
     .brand p {
       margin: 5px 0 0;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92);
       font-size: 0.95rem;
+    }
+
+    /* On-Screen Quick Start Guide */
+    details.guide-card {
+      background: var(--surface);
+      border: 1px solid #c6dce4;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 20px;
+      margin-bottom: 20px;
+    }
+    details.guide-card summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--pine-dark);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.guide-card summary::-webkit-details-marker { display: none; }
+    .guide-toggle-hint {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--sky);
+      background: var(--sky-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (max-width: 820px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+    .step-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-1 .step-num { background: var(--pine); }
+    .step-2 .step-num { background: var(--sky); }
+    .step-3 .step-num { background: var(--terracotta); }
+    .step-box strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .step-box span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    details.scoring-help {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    details.scoring-help summary {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--sky);
+      justify-content: flex-start;
+      gap: 6px;
+    }
+    .scoring-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 20px;
+    }
+    @media (max-width: 720px) {
+      .scoring-list { grid-template-columns: 1fr; }
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       border: none;
       border-radius: 11px;
       padding: 10px 16px;
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
       transition: transform 0.12s, box-shadow 0.15s, filter 0.15s;
     }
-    .btn:hover { filter: brightness(1.05); }
+    .btn:hover { filter: brightness(1.04); }
     .btn:active { transform: translateY(1px); }
 
     .btn-primary {
@@ -113,21 +213,32 @@
     }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .btn-hero {
-      background: rgba(255, 255, 255, 0.95);
-      color: #123c2f;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.77rem;
+      border-radius: 8px;
     }
 
     .btn-map {
       background: var(--sky-soft);
       color: var(--sky);
       border: 1px solid #b8daf6;
-      padding: 6px 11px;
-      font-size: 0.8rem;
-      border-radius: 8px;
     }
-    .btn-map:hover { background: #d5ebfc; }
+    .btn-link-green {
+      background: var(--pine-soft);
+      color: var(--pine-dark);
+      border: 1px solid #b7dfc9;
+    }
+    .btn-link-orange {
+      background: var(--terracotta-soft);
+      color: #9a3412;
+      border: 1px solid #f5c3b1;
+    }
+    .btn-ghost {
+      background: #fff;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
 
     .card {
       background: var(--surface);
@@ -206,6 +317,51 @@
       font-weight: 700;
     }
 
+    /* Available Days Bar */
+    .days-free-box {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .days-free-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .days-free-top label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .preset-btns { display: flex; gap: 6px; }
+    .day-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .day-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+    .day-pill:has(input:checked) {
+      background: var(--sky-soft);
+      border-color: #7cc0f3;
+      color: #0c4a6e;
+    }
+    .day-pill input { accent-color: var(--sky); }
+
     .filters-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -244,6 +400,11 @@
       font-size: 0.88rem;
       font-weight: 700;
       color: var(--pine-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
     .skip-grid {
       display: grid;
@@ -355,7 +516,7 @@
       padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
       flex: 1;
     }
 
@@ -375,7 +536,6 @@
       font-weight: 600;
     }
 
-    /* Difficulty badge colors */
     .diff-badge {
       font-size: 0.76rem;
       font-weight: 700;
@@ -405,11 +565,12 @@
     }
     .best-day-header strong { color: #0f3d2e; font-size: 1rem; }
 
+    /* 6-Stat Weather Grid */
     .weather-stats {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
     }
     @media (max-width: 520px) {
       .weather-stats { grid-template-columns: repeat(2, 1fr); }
@@ -421,26 +582,28 @@
       border: 1px solid #e2e8f0;
     }
     .stat-box.temp { border-left: 3px solid var(--terracotta); }
+    .stat-box.feels { border-left: 3px solid var(--violet); }
     .stat-box.wind { border-left: 3px solid #0ea5e9; }
-    .stat-box.precip { border-left: 3px solid #6366f1; }
-    .stat-box.mud { border-left: 3px solid var(--amber); }
+    .stat-box.precip { border-left: 3px solid #4f46e5; }
+    .stat-box.sun { border-left: 3px solid var(--amber); }
+    .stat-box.uv { border-left: 3px solid #10b981; }
     .stat-box .k { color: var(--muted); font-size: 0.7rem; display: block; font-weight: 600; }
     .stat-box .v { font-weight: 800; color: var(--text); }
 
     .reasons-list {
       margin: 0;
       padding-left: 18px;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
     }
-    .reasons-list li { margin-bottom: 4px; }
+    .reasons-list li { margin-bottom: 3px; }
     .reasons-list li.pos { color: #0f6b47; font-weight: 500; }
     .reasons-list li.neg { color: #b45309; font-weight: 500; }
 
     .alerts-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .alert-chip {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 8px;
       background: var(--amber-soft);
       color: #854d0e;
@@ -450,6 +613,18 @@
       background: var(--terracotta-soft);
       color: #9a3412;
       border-color: #f6bda9;
+    }
+    .alert-chip.alt {
+      background: var(--violet-soft);
+      color: #5b21b6;
+      border-color: #ddd6fe;
+    }
+
+    /* Quick Action Links */
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
     }
 
     /* Colorful 7-Day Heatmap Strip */
@@ -469,6 +644,10 @@
     .day-cell.heat-good  { background: #e0f2fe; color: #0c4a6e; border-color: #7dd3fc; }
     .day-cell.heat-fair  { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
     .day-cell.heat-poor  { background: #fee2e2; color: #7f1d1d; border-color: #fca5a5; }
+    .day-cell.is-off {
+      opacity: 0.45;
+      filter: grayscale(40%);
+    }
     .day-cell.is-best {
       box-shadow: 0 0 0 2px #0f766e;
       transform: translateY(-1px);
@@ -479,7 +658,7 @@
     .day-cell .d-temp { display: block; }
 
     .comments-note {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
       border-top: 1px solid var(--border);
       padding-top: 10px;
@@ -498,8 +677,8 @@
     .map-legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.78rem;
+      gap: 8px;
+      font-size: 0.77rem;
       font-weight: 700;
     }
     .legend-item {
@@ -525,7 +704,6 @@
       z-index: 1;
     }
 
-    /* Custom Leaflet Pin Styles */
     .hike-pin {
       display: flex;
       align-items: center;
@@ -551,11 +729,10 @@
     .hike-pin.score-poor  { background: #dc2626; font-size: 11px; }
     .hike-pin.neutral     { background: #1b5e43; font-size: 11px; }
 
-    /* Table */
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
     }
     th, td {
       text-align: left;
@@ -565,7 +742,7 @@
     }
     th {
       color: var(--muted);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       background: #f1f6f9;
@@ -590,12 +767,53 @@
     <header class="hero">
       <div class="brand">
         <h1>🏔️ Pikes Peak Hike Weather Planner</h1>
-        <p>Trailhead-level 7-day forecasts, mud &amp; wind scoring, and interactive topo map for your 25 local hikes.</p>
+        <p>Hiking Trail Planner based on weather forecast and interactive topo map.</p>
       </div>
-      <button id="downloadXlsxBtn" class="btn btn-hero" type="button">
-        ⬇ Download Upgraded .xlsx
-      </button>
     </header>
+
+    <!-- On-Screen User Instructions -->
+    <details class="guide-card" open>
+      <summary>
+        <span>👋 Quick Start Guide — How to Use This Planner</span>
+        <span class="guide-toggle-hint">Click to hide / show</span>
+      </summary>
+
+      <div class="steps-grid">
+        <div class="step-box step-1">
+          <div class="step-num">1</div>
+          <div>
+            <strong>Pick Your Week, Days Free &amp; Filters</strong>
+            <span>Choose a start date (up to 15 days out) and which days of the week you’re free. Filter for dogs, difficulty, mileage, or trails you hiked recently.</span>
+          </div>
+        </div>
+
+        <div class="step-box step-2">
+          <div class="step-num">2</div>
+          <div>
+            <strong>Use Built-In Hikes or Upload Yours</strong>
+            <span>25 Pikes Peak area trails are ready to go! To use your own list, drop an <em>.xlsx</em> or <em>.csv</em> trail spreadsheet in the upload box below.</span>
+          </div>
+        </div>
+
+        <div class="step-box step-3">
+          <div class="step-num">3</div>
+          <div>
+            <strong>Check Top 2, Weather &amp; Conditions</strong>
+            <span>Click <em>Find Top 2 Hikes</em> for best hike + day picks, daylight/wind-chill stats, local alerts, and 1-click links to COTREX, AllTrails &amp; the map.</span>
+          </div>
+        </div>
+      </div>
+
+      <details class="scoring-help">
+        <summary>ℹ️ How are the 0–100 weather scores calculated?</summary>
+        <ul class="scoring-list">
+          <li><strong>Temperature, Wind Chill &amp; Shade:</strong> Favors 52–72°F; penalizes hot (&gt;82°F) unshaded plains trails and freezing/wind-chilled high peaks.</li>
+          <li><strong>Wind Shelter:</strong> Strong Front Range gusts penalize exposed trails (Paint Mines, Mount Herman) while sheltered canyons score higher.</li>
+          <li><strong>Rain, Snow &amp; Storms:</strong> Uses exact trailhead elevation forecasts plus thunderstorm warnings on exposed ridges.</li>
+          <li><strong>Mud &amp; Canyon Ice Check:</strong> Checks the <em>prior 3 days</em> of rain/snow to flag muddy dirt/clay trails or winter ice in shaded canyons.</li>
+        </ul>
+      </details>
+    </details>
 
     <section class="card">
       <div class="controls-grid">
@@ -603,7 +821,7 @@
           <div id="dropzone" class="dropzone" tabindex="0">
             <strong>📂 Drop your hikes spreadsheet here (.xlsx or .csv)</strong>
             <small>Or click to browse. Your upgraded 25 hikes are pre-loaded so you can jump right in.</small>
-            <span id="filePill" class="file-pill">Loaded: Pre-loaded Upgraded Top 25 Hikes (25 trails)</span>
+            <span id="filePill" class="file-pill">Loaded: Top 25 Hiking Trails for Colorado Springs Area</span>
             <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" hidden />
           </div>
         </div>
@@ -617,6 +835,26 @@
           <small style="color: var(--muted); display: block;">
             Fetches live elevation-adjusted forecasts via Open-Meteo (up to 15 days out) + prior 3 days of rain/snow for mud &amp; ice checks.
           </small>
+        </div>
+      </div>
+
+      <!-- Days I'm Free Toggle -->
+      <div class="days-free-box">
+        <div class="days-free-top">
+          <label>🗓️ Which days of the week are you free to hike?</label>
+          <div class="preset-btns">
+            <button id="presetAnyDay" class="btn btn-sm btn-ghost" type="button">Any Day</button>
+            <button id="presetWeekends" class="btn btn-sm btn-map" type="button">Weekends Only (Sat–Sun)</button>
+          </div>
+        </div>
+        <div id="dayPills" class="day-pills">
+          <label class="day-pill"><input type="checkbox" value="0" checked /> Sun</label>
+          <label class="day-pill"><input type="checkbox" value="1" checked /> Mon</label>
+          <label class="day-pill"><input type="checkbox" value="2" checked /> Tue</label>
+          <label class="day-pill"><input type="checkbox" value="3" checked /> Wed</label>
+          <label class="day-pill"><input type="checkbox" value="4" checked /> Thu</label>
+          <label class="day-pill"><input type="checkbox" value="5" checked /> Fri</label>
+          <label class="day-pill"><input type="checkbox" value="6" checked /> Sat</label>
         </div>
       </div>
 
@@ -651,7 +889,10 @@
       </div>
 
       <details class="skip-box">
-        <summary>Skip hikes you did recently (optional — <span id="skipCount">0</span> skipped)</summary>
+        <summary>
+          <span>Skip hikes you did recently (saved in this browser — <span id="skipCount">0</span> skipped)</span>
+          <button id="clearSkippedBtn" class="btn btn-sm btn-ghost" type="button">Reset skipped</button>
+        </summary>
         <div id="skipGrid" class="skip-grid"></div>
       </details>
 
@@ -672,7 +913,7 @@
       <div class="map-header">
         <div>
           <h2 style="margin: 0; font-size: 1.18rem; color: var(--pine-dark);">🗺️ Trailhead Map</h2>
-          <small style="color: var(--muted);">Click any pin for trail details &amp; Google Maps directions. Switch between Topo, Street, and Satellite on the top right.</small>
+          <small style="color: var(--muted);">Click any pin for weather details, COTREX/AllTrails links &amp; Google Maps directions. Switch Topo, Street, and Satellite on the top right.</small>
         </div>
         <div id="mapLegend" class="map-legend">
           <span class="legend-item"><span class="dot" style="background: #d45b33;"></span> #1 Pick</span>
@@ -687,7 +928,7 @@
     </section>
 
     <section id="leaderboardCard" class="card" style="display: none;">
-      <h3 style="margin: 0 0 12px; font-size: 1.08rem; color: var(--pine-dark);">📊 Full Ranked Leaderboard (Best Day per Hike)</h3>
+      <h3 style="margin: 0 0 12px; font-size: 1.08rem; color: var(--pine-dark);">📊 Full Ranked Leaderboard (Best Available Day per Hike)</h3>
       <div class="table-wrap">
         <table>
           <thead>
@@ -697,7 +938,7 @@
               <th>Elev / Mi</th>
               <th>Score</th>
               <th>Best Day</th>
-              <th>Forecast</th>
+              <th>Forecast (Feels Like)</th>
               <th>Key Weather Note</th>
               <th>Map</th>
             </tr>
@@ -709,6 +950,8 @@
   </div>
 
   <script>
+    const STORAGE_KEY_SKIPPED = "pikes_peak_hike_skipped_v1";
+
     const DEFAULT_HIKES = [
       { "#": 1, "Hike name": "Garden of the Gods – Central Garden Loop", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 1.5, "Difficulty": "Easy", "Latitude": 38.8810, "Longitude": -104.8802, "Elevation (ft)": 6430, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Paved / Gravel", "Dog Friendly": "Yes", "Comments / highlights": "Spectacular red sandstone formations, towering rock walls, and Pikes Peak views. Mostly paved and accessible." },
       { "#": 2, "Hike name": "Seven Bridges Trail", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 5.7, "Difficulty": "Moderate", "Latitude": 38.7888, "Longitude": -104.9191, "Elevation (ft)": 8100, "Shade / Shelter": "Shaded / Sheltered", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Beautiful forest hike following a creek and crossing seven wooden bridges. Shaded and scenic; especially enjoyable in summer." },
@@ -739,25 +982,26 @@
 
     let hikesData = [];
     let skippedIds = new Set();
-    let lastRanked = [];
     let map = null;
     let markersLayer = null;
     let markerById = new Map();
 
-    // DOM Elements
     const dropzone = document.getElementById("dropzone");
     const fileInput = document.getElementById("fileInput");
     const filePill = document.getElementById("filePill");
     const startDateInput = document.getElementById("startDate");
     const dateRangeHint = document.getElementById("dateRangeHint");
+    const dayPillsContainer = document.getElementById("dayPills");
+    const presetAnyDay = document.getElementById("presetAnyDay");
+    const presetWeekends = document.getElementById("presetWeekends");
     const dogFilter = document.getElementById("dogFilter");
     const maxDifficulty = document.getElementById("maxDifficulty");
     const maxMiles = document.getElementById("maxMiles");
     const skipGrid = document.getElementById("skipGrid");
     const skipCount = document.getElementById("skipCount");
+    const clearSkippedBtn = document.getElementById("clearSkippedBtn");
     const eligibleCount = document.getElementById("eligibleCount");
     const runBtn = document.getElementById("runBtn");
-    const downloadXlsxBtn = document.getElementById("downloadXlsxBtn");
     const statusBanner = document.getElementById("statusBanner");
     const resultsSection = document.getElementById("resultsSection");
     const winnersGrid = document.getElementById("winnersGrid");
@@ -772,6 +1016,23 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function loadSavedSkipped() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SKIPPED);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) return new Set(arr.map(String));
+        }
+      } catch {}
+      return new Set();
+    }
+
+    function saveSkipped() {
+      try {
+        localStorage.setItem(STORAGE_KEY_SKIPPED, JSON.stringify([...skippedIds]));
+      } catch {}
     }
 
     function toIsoLocal(dateObj) {
@@ -802,6 +1063,36 @@
       return dt.toLocaleDateString("en-US", { weekday: "short" });
     }
 
+    function formatClockTime(isoDateTime) {
+      if (!isoDateTime || !isoDateTime.includes("T")) return "—";
+      const [hhStr, mmStr] = isoDateTime.split("T")[1].split(":");
+      let h = Number(hhStr);
+      const ampm = h >= 12 ? "p" : "a";
+      h = h % 12 || 12;
+      return `${h}:${mmStr}${ampm}`;
+    }
+
+    function computeDaylightStr(sunriseIso, sunsetIso) {
+      if (!sunriseIso || !sunsetIso || !sunriseIso.includes("T") || !sunsetIso.includes("T")) {
+        return "—";
+      }
+      const [h1, m1] = sunriseIso.split("T")[1].split(":").map(Number);
+      const [h2, m2] = sunsetIso.split("T")[1].split(":").map(Number);
+      const mins = (h2 * 60 + m2) - (h1 * 60 + m1);
+      if (mins <= 0) return "—";
+      const hrs = Math.floor(mins / 60);
+      const rem = mins % 60;
+      return `${hrs}h ${rem}m`;
+    }
+
+    function uvCategory(uv) {
+      if (uv >= 11) return "Extreme";
+      if (uv >= 8) return "Very High";
+      if (uv >= 6) return "High";
+      if (uv >= 3) return "Moderate";
+      return "Low";
+    }
+
     function difficultyRank(diff) {
       const s = String(diff || "").toLowerCase();
       if (s.includes("very strenuous") || s.includes("extreme")) return 6;
@@ -818,6 +1109,14 @@
       if (score >= 70) return "good";
       if (score >= 55) return "fair";
       return "poor";
+    }
+
+    function getAllowedWeekdays() {
+      const set = new Set();
+      dayPillsContainer.querySelectorAll("input[type='checkbox']").forEach(cb => {
+        if (cb.checked) set.add(Number(cb.value));
+      });
+      return set;
     }
 
     function initMap() {
@@ -862,7 +1161,6 @@
         ? rankedItems.map((r, i) => ({ hike: r.hike, bestDay: r.bestDay, rank: i + 1 }))
         : hikesData.filter(h => h.lat !== null && h.lon !== null).map(h => ({ hike: h, bestDay: null, rank: null }));
 
-      // Slight offset if two trailheads share identical coordinates (e.g. Pancake Rocks & Horsethief Falls)
       const coordCount = new Map();
 
       itemsToPlot.forEach(({ hike, bestDay, rank }) => {
@@ -898,20 +1196,24 @@
         });
 
         const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${hike.lat},${hike.lon}`;
+        const alltrailsUrl = `https://www.alltrails.com/search?q=${encodeURIComponent(hike.name + " Colorado")}`;
         const weatherLine = bestDay
           ? `<div style="margin:6px 0; padding:6px 8px; background:#f0fdf7; border-radius:8px; border:1px solid #bce3cf;">
                <strong>Score ${bestDay.score}/100</strong> • ${escapeHtml(formatDisplayDate(bestDay.date))}<br/>
-               ${bestDay.wmo.icon} ${Math.round(bestDay.tMax)}°/${Math.round(bestDay.tMin)}°F • Gusts ${Math.round(bestDay.gusts)} mph • ${bestDay.precipProb}% precip
+               ${bestDay.wmo.icon} ${Math.round(bestDay.tMax)}°/${Math.round(bestDay.tMin)}°F (Feels ${Math.round(bestDay.appMax)}°/${Math.round(bestDay.appMin)}°)<br/>
+               Gusts ${Math.round(bestDay.gusts)} mph • Sunset ${escapeHtml(bestDay.sunsetStr)}
              </div>`
           : "";
 
         const popupHtml = `
-          <div style="min-width:210px; font-family:-apple-system,sans-serif; font-size:13px;">
+          <div style="min-width:225px; font-family:-apple-system,sans-serif; font-size:13px;">
             <strong style="color:#11402e; font-size:14px;">${rank ? `#${rank} ` : ""}${escapeHtml(hike.name)}</strong><br/>
             <span style="color:#526773;">${escapeHtml(hike.area)} • ${hike.elevFt ? hike.elevFt.toLocaleString() + " ft" : ""} • ${hike.miles} mi</span>
             ${weatherLine}
-            <div style="margin-top:6px;">
-              <a href="${gmapsUrl}" target="_blank" rel="noopener" style="color:#1d70b8; font-weight:700; text-decoration:none;">🧭 Open in Google Maps ↗</a>
+            <div style="margin-top:7px; display:flex; flex-wrap:wrap; gap:8px;">
+              <a href="${gmapsUrl}" target="_blank" rel="noopener" style="color:#1d70b8; font-weight:700; text-decoration:none;">🧭 Google Maps ↗</a>
+              <a href="${alltrailsUrl}" target="_blank" rel="noopener" style="color:#1b5e43; font-weight:700; text-decoration:none;">🥾 AllTrails ↗</a>
+              <a href="https://trails.colorado.gov/" target="_blank" rel="noopener" style="color:#d45b33; font-weight:700; text-decoration:none;">🌲 COTREX ↗</a>
             </div>
           </div>
         `;
@@ -988,40 +1290,48 @@
       };
     }
 
-    function loadHikes(rawRows, label) {
+    function loadHikes(rawRows, label, showCount = true) {
       hikesData = rawRows.map((r, i) => normalizeRow(r, i)).filter(h => h.name);
-      skippedIds.clear();
-      filePill.textContent = `Loaded: ${label} (${hikesData.length} trails)`;
+      const saved = loadSavedSkipped();
+      const validIds = new Set(hikesData.map(h => String(h.id)));
+      skippedIds = new Set([...saved].filter(id => validIds.has(id)));
+      saveSkipped();
+
+      filePill.textContent = showCount ? `Loaded: ${label} (${hikesData.length} trails)` : `Loaded: ${label}`;
       renderSkipCheckboxes();
       updateEligibleCount();
       renderMapMarkers();
 
       const missingGps = hikesData.filter(h => h.lat === null || h.lon === null);
       if (missingGps.length > 0) {
-        showBanner("warn", `${missingGps.length} trail(s) are missing Latitude/Longitude columns. Click "Download Upgraded .xlsx" first or add GPS columns to your sheet.`);
+        showBanner("warn", `${missingGps.length} trail(s) are missing Latitude/Longitude columns. Please add Latitude and Longitude columns to your spreadsheet.`);
       } else {
         hideBanner();
       }
     }
 
     function renderSkipCheckboxes() {
-      skipGrid.innerHTML = hikesData.map(h => `
-        <label class="skip-item">
-          <input type="checkbox" data-skip-id="${escapeHtml(h.id)}" />
-          <span>#${escapeHtml(h.id)} ${escapeHtml(h.name)}</span>
-        </label>
-      `).join("");
+      skipGrid.innerHTML = hikesData.map(h => {
+        const checked = skippedIds.has(String(h.id)) ? "checked" : "";
+        return `
+          <label class="skip-item">
+            <input type="checkbox" data-skip-id="${escapeHtml(h.id)}" ${checked} />
+            <span>#${escapeHtml(h.id)} ${escapeHtml(h.name)}</span>
+          </label>
+        `;
+      }).join("");
 
       skipGrid.querySelectorAll("input[type='checkbox']").forEach(cb => {
         cb.addEventListener("change", () => {
           const key = cb.dataset.skipId;
           if (cb.checked) skippedIds.add(key);
           else skippedIds.delete(key);
+          saveSkipped();
           skipCount.textContent = skippedIds.size;
           updateEligibleCount();
         });
       });
-      skipCount.textContent = "0";
+      skipCount.textContent = skippedIds.size;
     }
 
     function getFilteredHikes() {
@@ -1080,9 +1390,17 @@
       const pos = [];
       const neg = [];
       const alerts = [];
+      const altAlerts = [];
 
       const tMax = daily.temperature_2m_max[dayIdx];
       const tMin = daily.temperature_2m_min[dayIdx];
+      const appMax = daily.apparent_temperature_max?.[dayIdx] ?? tMax;
+      const appMin = daily.apparent_temperature_min?.[dayIdx] ?? tMin;
+      const uvMax = daily.uv_index_max?.[dayIdx] ?? 5;
+      const sunriseStr = formatClockTime(daily.sunrise?.[dayIdx]);
+      const sunsetStr = formatClockTime(daily.sunset?.[dayIdx]);
+      const daylightStr = computeDaylightStr(daily.sunrise?.[dayIdx], daily.sunset?.[dayIdx]);
+
       const precip = daily.precipitation_sum[dayIdx] ?? 0;
       const precipProb = daily.precipitation_probability_max[dayIdx] ?? 0;
       const snowIn = snowInchesArr[dayIdx] ?? 0;
@@ -1097,12 +1415,18 @@
         prevSnow3d += (snowInchesArr[k] ?? 0);
       }
 
+      const nameLow = hike.name.toLowerCase();
       const isExposed = hike.shade.toLowerCase().includes("exposed");
       const isShaded = hike.shade.toLowerCase().includes("shaded");
       const isDirt = hike.surface.toLowerCase().includes("dirt") || hike.surface.toLowerCase().includes("clay");
       const isPaved = hike.surface.toLowerCase().includes("paved");
       const elev = hike.elevFt ?? 7000;
+      const dateObj = parseIsoLocal(daily.time[dayIdx]);
+      const month = dateObj.getMonth() + 1;
+      const dow = dateObj.getDay();
+      const isWeekend = dow === 0 || dow === 6;
 
+      // 1. Temperature & Feels-Like scoring
       if (tMax >= 52 && tMax <= 72) {
         score += 8;
         pos.push(`Ideal daytime high (${Math.round(tMax)}°F)`);
@@ -1117,10 +1441,10 @@
       } else if (tMax >= 32 && tMax < 42) {
         const penalty = isShaded ? 14 : (isExposed && precipProb < 25 && gusts < 18 ? 6 : 10);
         score -= penalty;
-        neg.push(`Cold daytime temps (${Math.round(tMax)}°F)`);
+        neg.push(`Cold daytime temps (${Math.round(tMax)}°F, feels like ${Math.round(appMax)}°F)`);
       } else if (tMax < 32) {
         score -= 22 + Math.round((32 - tMax) * 0.9);
-        neg.push(`Sub-freezing high (${Math.round(tMax)}°F)`);
+        neg.push(`Sub-freezing high (${Math.round(tMax)}°F, feels like ${Math.round(appMax)}°F)`);
       } else if (tMax > 72 && tMax <= 82) {
         if (isShaded || elev >= 8500) {
           score += 5;
@@ -1142,6 +1466,12 @@
         }
       }
 
+      if (appMax <= 26 && tMax >= 32) {
+        score -= 4;
+        neg.push(`Brisk wind chill (feels like ${Math.round(appMax)}°F)`);
+      }
+
+      // 2. Precipitation & storms
       if (precip >= 0.40 || snowIn >= 2.0) {
         score -= 48;
         neg.push(`Heavy precipitation forecast (${precip.toFixed(2)}" precip / ${snowIn.toFixed(1)}" snow)`);
@@ -1168,6 +1498,7 @@
         }
       }
 
+      // 3. Wind & Gusts
       if (gusts >= 40) {
         if (isShaded) {
           score -= 12;
@@ -1198,6 +1529,7 @@
         pos.push(`Light winds (${Math.round(gusts)} mph gusts)`);
       }
 
+      // 4. Recent 3-day moisture -> Mud & Ice
       if (prevPrecip3d >= 0.35 || prevSnow3d >= 2.0) {
         if (isDirt) {
           score -= 18;
@@ -1218,32 +1550,53 @@
         }
       }
 
-      if ((elev >= 8500 && (tMin <= 24 || prevSnow3d >= 1.0)) ||
-          (isShaded && tMin <= 26 && (prevSnow3d >= 0.4 || prevPrecip3d >= 0.12))) {
-        alerts.push("🧊 Ice/packed snow likely — bring microspikes");
-        if (elev >= 9500 && tMax < 40) {
-          score -= 6;
-        }
+      const iceRisk = (elev >= 8500 && (tMin <= 26 || prevSnow3d >= 1.0)) ||
+                      (isShaded && tMin <= 28 && (prevSnow3d >= 0.4 || prevPrecip3d >= 0.12 || month === 12 || month <= 3));
+      if (iceRisk) {
+        alerts.push("🧊 Ice / packed snow likely on trail");
+        if (elev >= 9500 && tMax < 40) score -= 6;
       }
 
-      const commentsLow = hike.comments.toLowerCase();
-      if (commentsLow.includes("reservation")) {
-        alerts.push("🎟️ Free reservation required (Manitou Incline)");
+      // 5. Colorado Local Hiker Alerts (Passes, Parking, Gates, Canyon Ice, Altitude)
+      if (nameLow.includes("mueller state park") || nameLow.includes("cheyenne mountain state park")) {
+        alerts.push("🎫 Colorado State Parks Pass (or daily vehicle fee) required");
+      }
+      if (nameLow.includes("manitou incline")) {
+        alerts.push("🎟️ Free reservation required + check Manitou parking/shuttle");
       }
       if (hike.dogFriendly === "No") {
         alerts.push("🚫 No dogs allowed");
       }
-      const month = parseIsoLocal(daily.time[dayIdx]).getMonth() + 1;
-      if (hike.name.toLowerCase().includes("crags") && (month === 12 || month <= 5)) {
-        alerts.push("🚧 FR 383 often gated Dec–May; verify road access");
+      if ((nameLow.includes("garden of the gods") || nameLow.includes("seven bridges") || nameLow.includes("helen hunt") || nameLow.includes("manitou incline")) && isWeekend) {
+        alerts.push("🅿️ Popular weekend spot — arrive before 8:30 AM for parking");
+      }
+      if (nameLow.includes("crags") && (month === 12 || month <= 5)) {
+        alerts.push("🚧 FR 383 often gated Dec–May; verify winter road access");
+      }
+      if (nameLow.includes("rampart") && (month === 12 || month <= 4)) {
+        alerts.push("🚧 Rampart Range Rd has winter gate closures; check access");
+      }
+      if ((nameLow.includes("seven bridges") || nameLow.includes("st. mary") || nameLow.includes("helen hunt") || nameLow.includes("horsethief")) &&
+          (month >= 11 || month <= 4) && tMin <= 30) {
+        alerts.push("❄️ Shaded canyon loses sun early & holds ice even on warm town days");
+      }
+      if (elev >= 9000) {
+        altAlerts.push(`⛰️ High altitude (${elev.toLocaleString()} ft) — hydrate & pace yourself`);
       }
 
       const finalScore = Math.max(0, Math.min(100, Math.round(score)));
       return {
         date: daily.time[dayIdx],
+        dow,
         score: finalScore,
         tMax,
         tMin,
+        appMax,
+        appMin,
+        uvMax,
+        sunriseStr,
+        sunsetStr,
+        daylightStr,
         wind,
         gusts,
         precip,
@@ -1253,7 +1606,8 @@
         wmo: wmoSummary(wmo),
         pos,
         neg,
-        alerts
+        alerts,
+        altAlerts
       };
     }
 
@@ -1261,6 +1615,12 @@
       const startIso = startDateInput.value;
       if (!startIso) {
         showBanner("error", "Please select a start date for the week.");
+        return;
+      }
+
+      const allowedDays = getAllowedWeekdays();
+      if (allowedDays.size === 0) {
+        showBanner("warn", "Please select at least 1 day of the week you are free to hike.");
         return;
       }
 
@@ -1299,7 +1659,7 @@
           : "";
 
         const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}${elevParam}` +
-          `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max` +
+          `&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,uv_index_max,precipitation_sum,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max` +
           `&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=America%2FDenver&past_days=4&forecast_days=16`;
 
         const resp = await fetch(url);
@@ -1323,15 +1683,18 @@
           targetDates.forEach(dIso => {
             const dIdx = daily.time.indexOf(dIso);
             if (dIdx !== -1) {
-              dayResults.push(scoreHikeDay(hike, daily, dIdx, snowInchesArr));
+              const res = scoreHikeDay(hike, daily, dIdx, snowInchesArr);
+              res.isAllowed = allowedDays.has(res.dow);
+              dayResults.push(res);
             } else {
               partialWindow = true;
             }
           });
 
-          if (dayResults.length === 0) return null;
+          const availableDays = dayResults.filter(d => d.isAllowed);
+          if (availableDays.length === 0) return null;
 
-          const bestDay = [...dayResults].sort((a, b) => {
+          const bestDay = [...availableDays].sort((a, b) => {
             if (b.score !== a.score) return b.score - a.score;
             if (a.precip !== b.precip) return a.precip - b.precip;
             return b.tMax - a.tMax;
@@ -1339,6 +1702,13 @@
 
           return { hike, dayResults, bestDay };
         }).filter(Boolean);
+
+        if (ranked.length === 0) {
+          showBanner("warn", "None of your selected 'Days Free' fall within the available 15-day forecast window.");
+          resultsSection.style.display = "none";
+          leaderboardCard.style.display = "none";
+          return;
+        }
 
         ranked.sort((a, b) => {
           if (b.bestDay.score !== a.bestDay.score) return b.bestDay.score - a.bestDay.score;
@@ -1349,7 +1719,6 @@
           showBanner("warn", `Note: Part of your selected week falls outside the 15-day forecast horizon, so recommendations are scored across the available forecast days.`);
         }
 
-        lastRanked = ranked;
         renderResults(ranked);
         renderMapMarkers(ranked);
       } catch (err) {
@@ -1375,12 +1744,17 @@
           ...bestDay.neg.slice(0, 2).map(r => `<li class="neg">• ${escapeHtml(r)}</li>`)
         ].join("");
 
-        const alertsHtml = bestDay.alerts.length
-          ? `<div class="alerts-row">${bestDay.alerts.map(a => `<span class="alert-chip ${a.includes('No dogs') || a.includes('reservation') ? 'info' : ''}">${escapeHtml(a)}</span>`).join("")}</div>`
-          : "";
+        const allAlerts = [
+          ...bestDay.alerts.map(a => `<span class="alert-chip ${a.includes('No dogs') || a.includes('reservation') || a.includes('Pass') ? 'info' : ''}">${escapeHtml(a)}</span>`),
+          ...bestDay.altAlerts.map(a => `<span class="alert-chip alt">${escapeHtml(a)}</span>`)
+        ];
+        const alertsHtml = allAlerts.length ? `<div class="alerts-row">${allAlerts.join("")}</div>` : "";
+
+        const alltrailsUrl = `https://www.alltrails.com/search?q=${encodeURIComponent(hike.name + " Colorado")}`;
+        const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${hike.lat},${hike.lon}`;
 
         const stripHtml = dayResults.map(d => `
-          <div class="day-cell heat-${scoreTier(d.score)} ${d.date === bestDay.date ? 'is-best' : ''}" title="${escapeHtml(d.wmo.text)}">
+          <div class="day-cell heat-${scoreTier(d.score)} ${d.date === bestDay.date ? 'is-best' : ''} ${!d.isAllowed ? 'is-off' : ''}" title="${escapeHtml(d.wmo.text)}${!d.isAllowed ? ' (Day marked unavailable)' : ''}">
             <span class="d-name">${escapeHtml(formatShortDay(d.date))}</span>
             <span class="d-score">${d.score}</span>
             <span class="d-temp">${Math.round(d.tMax)}°</span>
@@ -1407,7 +1781,6 @@
                 <span class="tag">🥾 ${hike.miles} mi</span>
                 <span class="diff-badge diff-${hike.diffRank}">${escapeHtml(hike.difficulty)}</span>
                 <span class="tag">${escapeHtml(hike.shade)}</span>
-                <button class="btn btn-map" type="button" onclick="focusHikeOnMap('${escapeHtml(hike.id)}')">📍 Show on Map</button>
               </div>
 
               <div class="best-day-box">
@@ -1417,14 +1790,23 @@
                 </div>
                 <div class="weather-stats">
                   <div class="stat-box temp"><span class="k">High / Low</span><span class="v">${Math.round(bestDay.tMax)}° / ${Math.round(bestDay.tMin)}°F</span></div>
+                  <div class="stat-box feels"><span class="k">Feels Like</span><span class="v">${Math.round(bestDay.appMax)}° / ${Math.round(bestDay.appMin)}°F</span></div>
                   <div class="stat-box wind"><span class="k">Wind / Gusts</span><span class="v">${Math.round(bestDay.wind)} / ${Math.round(bestDay.gusts)} mph</span></div>
-                  <div class="stat-box precip"><span class="k">Precip</span><span class="v">${bestDay.precipProb}% (${bestDay.precip.toFixed(2)}")</span></div>
-                  <div class="stat-box mud"><span class="k">Prior 3d Rain</span><span class="v">${bestDay.prevPrecip3d.toFixed(2)}"</span></div>
+                  <div class="stat-box precip"><span class="k">Precip • 3d Prior</span><span class="v">${bestDay.precipProb}% • ${bestDay.prevPrecip3d.toFixed(2)}"</span></div>
+                  <div class="stat-box sun"><span class="k">Daylight (${escapeHtml(bestDay.daylightStr)})</span><span class="v">${escapeHtml(bestDay.sunriseStr)}–${escapeHtml(bestDay.sunsetStr)}</span></div>
+                  <div class="stat-box uv"><span class="k">Max UV</span><span class="v">${Math.round(bestDay.uvMax)} (${uvCategory(bestDay.uvMax)})</span></div>
                 </div>
               </div>
 
               <ul class="reasons-list">${reasonsHtml}</ul>
               ${alertsHtml}
+
+              <div class="quick-links">
+                <button class="btn btn-sm btn-map" type="button" onclick="focusHikeOnMap('${escapeHtml(hike.id)}')">📍 Show on Map</button>
+                <a class="btn btn-sm btn-link-green" href="${alltrailsUrl}" target="_blank" rel="noopener">🥾 AllTrails Reports ↗</a>
+                <a class="btn btn-sm btn-link-orange" href="https://trails.colorado.gov/" target="_blank" rel="noopener">🌲 COTREX Closures ↗</a>
+                <a class="btn btn-sm btn-ghost" href="${gmapsUrl}" target="_blank" rel="noopener">🧭 Directions ↗</a>
+              </div>
 
               <div>
                 <div style="font-size:0.74rem; font-weight:800; color:var(--muted); margin-bottom:5px; text-transform:uppercase;">7-Day Score &amp; High Temp</div>
@@ -1450,40 +1832,14 @@
             </td>
             <td>${hike.elevFt ? hike.elevFt.toLocaleString() + " ft" : "-"}<br /><small style="color:var(--muted);">${hike.miles} mi</small></td>
             <td><span class="score-chip ${tier}">${bestDay.score}/100</span></td>
-            <td>${escapeHtml(formatDisplayDate(bestDay.date))}</td>
-            <td>${bestDay.wmo.icon} ${Math.round(bestDay.tMax)}°/${Math.round(bestDay.tMin)}°F<br /><small style="color:var(--muted);">Gusts ${Math.round(bestDay.gusts)} mph • ${bestDay.precipProb}%</small></td>
+            <td>${escapeHtml(formatDisplayDate(bestDay.date))}<br /><small style="color:var(--muted);">Sunset ${escapeHtml(bestDay.sunsetStr)}</small></td>
+            <td>${bestDay.wmo.icon} ${Math.round(bestDay.tMax)}°/${Math.round(bestDay.tMin)}°F <small style="color:var(--muted);">(Feels ${Math.round(bestDay.appMax)}°)</small><br /><small style="color:var(--muted);">Gusts ${Math.round(bestDay.gusts)} mph • ${bestDay.precipProb}%</small></td>
             <td><small>${escapeHtml(note)}</small></td>
-            <td><button class="btn btn-map" type="button" onclick="focusHikeOnMap('${escapeHtml(hike.id)}')">📍 Map</button></td>
+            <td><button class="btn btn-sm btn-map" type="button" onclick="focusHikeOnMap('${escapeHtml(hike.id)}')">📍 Map</button></td>
           </tr>
         `;
       }).join("");
     }
-
-    downloadXlsxBtn.addEventListener("click", () => {
-      if (typeof XLSX === "undefined") {
-        showBanner("error", "Excel library failed to load. Check your internet connection and reload.");
-        return;
-      }
-      const rowsToExport = hikesData.map(h => ({
-        "#": h.id,
-        "Hike name": h.name,
-        "City / area": h.area,
-        "Miles round-trip (approx.)": h.miles,
-        "Difficulty": h.difficulty,
-        "Latitude": h.lat,
-        "Longitude": h.lon,
-        "Elevation (ft)": h.elevFt,
-        "Shade / Shelter": h.shade,
-        "Surface / Mud Risk": h.surface,
-        "Dog Friendly": h.dogFriendly,
-        "Comments / highlights": h.comments
-      }));
-
-      const ws = XLSX.utils.json_to_sheet(rowsToExport);
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, "Top 25 Hikes");
-      XLSX.writeFile(wb, "colorado_springs_woodland_park_top_25_hikes_upgraded.xlsx");
-    });
 
     async function handleFile(file) {
       if (!file) return;
@@ -1510,6 +1866,26 @@
       }
     }
 
+    presetAnyDay.addEventListener("click", () => {
+      dayPillsContainer.querySelectorAll("input[type='checkbox']").forEach(cb => { cb.checked = true; });
+    });
+
+    presetWeekends.addEventListener("click", () => {
+      dayPillsContainer.querySelectorAll("input[type='checkbox']").forEach(cb => {
+        const val = Number(cb.value);
+        cb.checked = (val === 0 || val === 6);
+      });
+    });
+
+    clearSkippedBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      skippedIds.clear();
+      saveSkipped();
+      renderSkipCheckboxes();
+      updateEligibleCount();
+    });
+
     dropzone.addEventListener("click", () => fileInput.click());
     fileInput.addEventListener("change", e => handleFile(e.target.files[0]));
     dropzone.addEventListener("dragover", e => { e.preventDefault(); dropzone.classList.add("dragover"); });
@@ -1526,11 +1902,10 @@
     maxMiles.addEventListener("change", updateEligibleCount);
     runBtn.addEventListener("click", fetchWeatherAndRank);
 
-    // Initialize
     startDateInput.value = toIsoLocal(new Date());
     updateDateHint();
     initMap();
-    loadHikes(DEFAULT_HIKES, "Pre-loaded Upgraded Top 25 Hikes");
+    loadHikes(DEFAULT_HIKES, "Top 25 Hiking Trails for Colorado Springs Area", false);
   </script>
 </body>
 </html>
