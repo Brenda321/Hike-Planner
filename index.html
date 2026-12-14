@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -203,7 +204,6 @@
     }
     .btn:hover { filter: brightness(1.04); }
     .btn:active { transform: translateY(1px); }
-
     .btn-primary {
       background: linear-gradient(135deg, #178058 0%, #1d70b8 100%);
       color: #fff;
@@ -212,13 +212,11 @@
       font-size: 1rem;
     }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-
     .btn-sm {
       padding: 5px 10px;
       font-size: 0.77rem;
       border-radius: 8px;
     }
-
     .btn-map {
       background: var(--sky-soft);
       color: var(--sky);
@@ -502,7 +500,6 @@
       border-radius: 999px;
       margin-bottom: 6px;
     }
-
     .winner-title {
       margin: 0;
       font-size: 1.24rem;
@@ -665,8 +662,7 @@
       font-weight: 800;
     }
     .day-cell .d-name { display: block; opacity: 0.85; }
-    .day-cell .d-score { font-size: 0.86rem; font-weight: 800; }
-    .day-cell .d-temp { display: block; }
+    .day-cell .d-temp { display: block; font-size: 0.88rem; font-weight: 800; margin-top: 2px; }
 
     .comments-note {
       font-size: 0.83rem;
@@ -788,24 +784,21 @@
         <span>👋 Quick Start Guide — How to Use This Planner</span>
         <span class="guide-toggle-hint">Click to hide / show</span>
       </summary>
-
       <div class="steps-grid">
         <div class="step-box step-1">
           <div class="step-num">1</div>
           <div>
             <strong>Pick Your Week, Days Free &amp; Filters</strong>
-            <span>Choose a start date (up to 15 days out) and which days of the week you’re free. Filter for dogs, difficulty, mileage, or Variety Mode.</span>
+            <span>Choose a start date (up to 15 days out) and which days of the week you're free. Filter for dogs, difficulty, mileage, or Variety Mode.</span>
           </div>
         </div>
-
         <div class="step-box step-2">
           <div class="step-num">2</div>
           <div>
             <strong>Use Built-In Hikes or Upload Yours</strong>
-            <span>25 Pikes Peak area trails are ready to go! To use your own list, drop an <em>.xlsx</em> or <em>.csv</em> trail spreadsheet in the upload box below.</span>
+            <span>56 Pikes Peak &amp; Front Range trails are ready to go! To use your own list, drop an <em>.xlsx</em> or <em>.csv</em> trail spreadsheet in the upload box below.</span>
           </div>
         </div>
-
         <div class="step-box step-3">
           <div class="step-num">3</div>
           <div>
@@ -818,7 +811,7 @@
       <details class="scoring-help">
         <summary>ℹ️ How are the 0–100 weather scores &amp; Variety Mode calculated?</summary>
         <ul class="scoring-list">
-          <li><strong>Calibrated Scale &amp; Ideal Tie-Breaker:</strong> Starts from a balanced base (82) so trails don’t pile up at 100. Ties favor dry skies, closeness to 62°F, and lighter wind.</li>
+          <li><strong>Calibrated Scale &amp; Ideal Tie-Breaker:</strong> Starts from a balanced base (82) so trails don't pile up at 100. Ties favor dry skies, closeness to 62°F, and lighter wind.</li>
           <li><strong>Temperature, Wind Chill &amp; Shade:</strong> Favors 52–72°F; penalizes hot (&gt;82°F) unshaded plains trails and freezing/wind-chilled high peaks.</li>
           <li><strong>Rain, Wind &amp; Mud/Ice Check:</strong> Uses elevation-adjusted forecasts plus the <em>prior 3 days</em> of rain/snow to flag muddy dirt/clay trails or shaded canyon ice.</li>
           <li><strong>Variety Mode:</strong> Pairs the #1 overall trail with the highest-scoring trail from the opposite elevation band (Foothills &lt; 7,500 ft vs. Mountain ≥ 7,500 ft) when conditions are good.</li>
@@ -831,8 +824,8 @@
         <div>
           <div id="dropzone" class="dropzone" tabindex="0">
             <strong>📂 Drop your hikes spreadsheet here (.xlsx or .csv)</strong>
-            <small>Or click to browse. Your upgraded 25 hikes are pre-loaded so you can jump right in.</small>
-            <span id="filePill" class="file-pill">Loaded: Top 25 Hiking Trails for Colorado Springs Area</span>
+            <small>Or click to browse. Your upgraded 56 hikes are pre-loaded so you can jump right in.</small>
+            <span id="filePill" class="file-pill">Loaded: 56 Pikes Peak &amp; Front Range Hiking Trails</span>
             <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" hidden />
           </div>
         </div>
@@ -872,7 +865,7 @@
       <div class="filters-row">
         <label class="checkbox-card">
           <input id="dogFilter" type="checkbox" />
-          <span>🐾 Bringing a dog?</span>
+          <span>🐕 Bringing a dog?</span>
         </label>
 
         <label class="checkbox-card variety" title="Pairs #1 overall with the best contrasting elevation zone (Foothills vs. Mountain) for #2">
@@ -951,7 +944,7 @@
             <tr>
               <th>Rank</th>
               <th>Hike</th>
-              <th>Elev / Mi</th>
+              <th>Elev / Gain / Mi</th>
               <th>Score</th>
               <th>Best Day</th>
               <th>Forecast (Feels Like)</th>
@@ -969,31 +962,62 @@
     const STORAGE_KEY_SKIPPED = "pikes_peak_hike_skipped_v1";
 
     const DEFAULT_HIKES = [
-      { "#": 1, "Hike name": "Garden of the Gods – Central Garden Loop", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 1.5, "Difficulty": "Easy", "Latitude": 38.8810, "Longitude": -104.8802, "Elevation (ft)": 6430, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Paved / Gravel", "Dog Friendly": "Yes", "Comments / highlights": "Spectacular red sandstone formations, towering rock walls, and Pikes Peak views. Mostly paved and accessible." },
-      { "#": 2, "Hike name": "Seven Bridges Trail", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 5.7, "Difficulty": "Moderate", "Latitude": 38.7888, "Longitude": -104.9191, "Elevation (ft)": 8100, "Shade / Shelter": "Shaded / Sheltered", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Beautiful forest hike following a creek and crossing seven wooden bridges. Shaded and scenic; especially enjoyable in summer." },
-      { "#": 3, "Hike name": "The Crags Trail", "City / area": "Near Woodland Park / Divide", "Miles round-trip (approx.)": 5.0, "Difficulty": "Moderate", "Latitude": 38.8713, "Longitude": -105.1201, "Elevation (ft)": 10350, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Views of Pikes Peak, granite rock formations, and mountain scenery. A classic Colorado mountain hike. (FR 383 often gated Dec–May; check road access.)" },
-      { "#": 4, "Hike name": "Lovell Gulch Loop", "City / area": "Woodland Park", "Miles round-trip (approx.)": 5.2, "Difficulty": "Moderate", "Latitude": 39.0183, "Longitude": -105.0418, "Elevation (ft)": 8950, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Pine forests, meadows, rocky terrain, and views of Pikes Peak from the ridge." },
-      { "#": 5, "Hike name": "Mount Cutler Trail", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 1.9, "Difficulty": "Moderate", "Latitude": 38.7919, "Longitude": -104.8871, "Elevation (ft)": 7100, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Short but rewarding climb with views of Cheyenne Mountain, Seven Falls, and the surrounding valley." },
-      { "#": 6, "Hike name": "Red Rock Canyon Open Space – Mesa/Greenlee Loop", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 3.4, "Difficulty": "Moderate", "Latitude": 38.8484, "Longitude": -104.8749, "Elevation (ft)": 6350, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Red rock formations, canyon scenery, and views toward Garden of the Gods. Connecting trails allow route variations." },
-      { "#": 7, "Hike name": "Rampart Reservoir Loop", "City / area": "Woodland Park area", "Miles round-trip (approx.)": 13.5, "Difficulty": "Moderate", "Latitude": 38.9808, "Longitude": -104.9700, "Elevation (ft)": 9100, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Gorgeous reservoir and forest scenery. Longer outing with relatively modest elevation changes." },
-      { "#": 8, "Hike name": "Catamount Trail", "City / area": "Green Mountain Falls", "Miles round-trip (approx.)": 5.5, "Difficulty": "Moderate / Challenging", "Latitude": 38.9325, "Longitude": -105.0350, "Elevation (ft)": 8500, "Shade / Shelter": "Shaded / Sheltered", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Climbs through forest toward the Catamount reservoirs and Garden of Eden Meadow. Check current access and route conditions." },
-      { "#": 9, "Hike name": "Helen Hunt Falls / Silver Cascade Falls", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 0.7, "Difficulty": "Easy / Moderate", "Latitude": 38.7886, "Longitude": -104.9031, "Elevation (ft)": 7350, "Shade / Shelter": "Shaded / Sheltered", "Surface / Mud Risk": "Paved / Gravel", "Dog Friendly": "Yes", "Comments / highlights": "Waterfall hike with cascades and forest scenery. Short, steep sections above the main waterfall." },
-      { "#": 10, "Hike name": "Manitou Incline", "City / area": "Manitou Springs", "Miles round-trip (approx.)": 4.0, "Difficulty": "Very strenuous", "Latitude": 38.8589, "Longitude": -104.9425, "Elevation (ft)": 7600, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "No", "Comments / highlights": "Approximately 2,000 feet of elevation gain in less than one mile; descend via Barr Trail. Free advance reservation required. No dogs allowed." },
-      { "#": 11, "Hike name": "Mount Herman Trail", "City / area": "Monument", "Miles round-trip (approx.)": 4.3, "Difficulty": "Moderate", "Latitude": 39.0817, "Longitude": -104.9264, "Elevation (ft)": 8800, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Panoramic views of the Front Range. Forested trail with exposed rocky sections near the top." },
-      { "#": 12, "Hike name": "St. Mary's Falls Trail", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 5.9, "Difficulty": "Moderate / Challenging", "Latitude": 38.7869, "Longitude": -104.9078, "Elevation (ft)": 8600, "Shade / Shelter": "Shaded / Sheltered", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Waterfall destination with a forested approach and significant elevation gain. Especially nice after snowmelt." },
-      { "#": 13, "Hike name": "Palmer Loop Trail", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 5.7, "Difficulty": "Moderate", "Latitude": 38.8384, "Longitude": -104.8920, "Elevation (ft)": 7250, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Forested trail with rock formations, scenic overlooks, and varied foothills terrain." },
-      { "#": 14, "Hike name": "Section 16 Loop", "City / area": "Colorado Springs / Manitou Springs", "Miles round-trip (approx.)": 5.8, "Difficulty": "Moderate / Challenging", "Latitude": 38.8312, "Longitude": -104.8960, "Elevation (ft)": 7300, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Popular loop with pine forests, mountain views, and substantial elevation changes." },
-      { "#": 15, "Hike name": "Heizer Trail to Cascade Mountain", "City / area": "Cascade", "Miles round-trip (approx.)": 6.3, "Difficulty": "Challenging", "Latitude": 38.8967, "Longitude": -104.9722, "Elevation (ft)": 8500, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Steep climb with approximately 2,000 feet of elevation gain and panoramic views from the upper mountain." },
-      { "#": 16, "Hike name": "Ute Valley Park Loop", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 3.5, "Difficulty": "Moderate", "Latitude": 38.9181, "Longitude": -104.8516, "Elevation (ft)": 6450, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Interesting rock formations, scrub oak, pine forest, and open-space scenery." },
-      { "#": 17, "Hike name": "Mueller State Park – Cheesman Ranch Loop", "City / area": "Divide / Woodland Park area", "Miles round-trip (approx.)": 3.8, "Difficulty": "Easy / Moderate", "Latitude": 38.9042, "Longitude": -105.1830, "Elevation (ft)": 9450, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "No", "Comments / highlights": "Mountain meadows, forests, and opportunities to see elk, deer, and other wildlife. Good fall colors; dogs are not allowed on park trails." },
-      { "#": 18, "Hike name": "Pancake Rocks Trail", "City / area": "Near Divide / Cripple Creek", "Miles round-trip (approx.)": 6.5, "Difficulty": "Moderate / Challenging", "Latitude": 38.8344, "Longitude": -105.1376, "Elevation (ft)": 10500, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Unusual layered rock formations and mountain views. Interesting geological scenery." },
-      { "#": 19, "Hike name": "Horsethief Falls Trail", "City / area": "Near Divide", "Miles round-trip (approx.)": 2.8, "Difficulty": "Moderate", "Latitude": 38.8344, "Longitude": -105.1376, "Elevation (ft)": 10050, "Shade / Shelter": "Shaded / Sheltered", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Waterfall hike through a forested canyon; a shorter mountain outing with a scenic payoff." },
-      { "#": 20, "Hike name": "Cheyenne Mountain State Park – Zook Loop", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 5.3, "Difficulty": "Moderate", "Latitude": 38.7308, "Longitude": -104.8226, "Elevation (ft)": 6150, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "No", "Comments / highlights": "Rolling terrain, prairie and mountain scenery, and wildlife viewing. Note: Dogs are not permitted on Zook Loop." },
-      { "#": 21, "Hike name": "Stratton Open Space – Mesa Reservoir Loop", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 2.3, "Difficulty": "Moderate", "Latitude": 38.7939, "Longitude": -104.8724, "Elevation (ft)": 6550, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Reservoir views, foothill scenery, and a pleasant forested trail." },
-      { "#": 22, "Hike name": "Rainbow Gulch Trail", "City / area": "Woodland Park area", "Miles round-trip (approx.)": 2.8, "Difficulty": "Easy / Moderate", "Latitude": 38.9750, "Longitude": -104.9997, "Elevation (ft)": 9150, "Shade / Shelter": "Shaded / Sheltered", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Peaceful forest walk following a creek drainage. Good for a relaxing outing and wildlife watching." },
-      { "#": 23, "Hike name": "Palmer Park – Templeton/Mesa Loop", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 3.0, "Difficulty": "Moderate", "Latitude": 38.8804, "Longitude": -104.7721, "Elevation (ft)": 6480, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Views overlooking Colorado Springs, interesting rock formations, and a mix of open terrain and wooded trails." },
-      { "#": 24, "Hike name": "Paint Mines Interpretive Park", "City / area": "Calhan", "Miles round-trip (approx.)": 3.4, "Difficulty": "Easy", "Latitude": 39.0219, "Longitude": -104.2665, "Elevation (ft)": 6600, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "No", "Comments / highlights": "Colorful geological formations, hoodoos, and eroded sandstone. Dogs are not allowed." },
-      { "#": 25, "Hike name": "Intemann Trail", "City / area": "Manitou Springs", "Miles round-trip (approx.)": 3.5, "Difficulty": "Moderate", "Latitude": 38.8427, "Longitude": -104.9031, "Elevation (ft)": 6850, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Scenic trail connecting foothill areas, with views of surrounding mountains and red rocks. Distance varies by route." }
+      { "#": 1, "Hike name": "Garden of the Gods – Central Garden Loop", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 1.5, "Difficulty": "Easy", "Latitude": 38.881, "Longitude": -104.8802, "Elevation (ft)": 6430, "Elevation gain (ft)": 80, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Paved / Gravel", "Dog Friendly": "Yes", "Comments / highlights": "Spectacular red sandstone formations, towering rock walls, and Pikes Peak views. Mostly paved and accessible." },
+      { "#": 2, "Hike name": "Seven Bridges Trail", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 5.7, "Difficulty": "Moderate", "Latitude": 38.7888, "Longitude": -104.9191, "Elevation (ft)": 8100, "Elevation gain (ft)": 1300, "Shade / Shelter": "Shaded / Sheltered", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Beautiful forest hike following a creek and crossing seven wooden bridges. Shaded and scenic; especially enjoyable in summer." },
+      { "#": 3, "Hike name": "The Crags Trail", "City / area": "Near Woodland Park / Divide", "Miles round-trip (approx.)": 5, "Difficulty": "Moderate", "Latitude": 38.8713, "Longitude": -105.1201, "Elevation (ft)": 10350, "Elevation gain (ft)": 850, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Views of Pikes Peak, granite rock formations, and mountain scenery. A classic Colorado mountain hike. (FR 383 often gated Dec–May; check road access.)" },
+      { "#": 4, "Hike name": "Lovell Gulch Loop", "City / area": "Woodland Park", "Miles round-trip (approx.)": 5.2, "Difficulty": "Moderate", "Latitude": 39.0183, "Longitude": -105.0418, "Elevation (ft)": 8950, "Elevation gain (ft)": 870, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Pine forests, meadows, rocky terrain, and views of Pikes Peak from the ridge." },
+      { "#": 5, "Hike name": "Mount Cutler Trail", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 1.9, "Difficulty": "Moderate", "Latitude": 38.7919, "Longitude": -104.8871, "Elevation (ft)": 7100, "Elevation gain (ft)": 490, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Short but rewarding climb with views of Cheyenne Mountain, Seven Falls, and the surrounding valley." },
+      { "#": 6, "Hike name": "Red Rock Canyon Open Space – Mesa/Greenlee Loop", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 3.4, "Difficulty": "Moderate", "Latitude": 38.8484, "Longitude": -104.8749, "Elevation (ft)": 6350, "Elevation gain (ft)": 500, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Red rock formations, canyon scenery, and views toward Garden of the Gods. Connecting trails allow route variations." },
+      { "#": 7, "Hike name": "Rampart Reservoir Loop", "City / area": "Woodland Park area", "Miles round-trip (approx.)": 13.5, "Difficulty": "Moderate", "Latitude": 38.9808, "Longitude": -104.97, "Elevation (ft)": 9100, "Elevation gain (ft)": 1000, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Gorgeous reservoir and forest scenery. Longer outing with relatively modest elevation changes." },
+      { "#": 8, "Hike name": "Catamount Trail", "City / area": "Green Mountain Falls", "Miles round-trip (approx.)": 5.5, "Difficulty": "Moderate / Challenging", "Latitude": 38.9325, "Longitude": -105.035, "Elevation (ft)": 8500, "Elevation gain (ft)": 1550, "Shade / Shelter": "Shaded / Sheltered", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Climbs through forest toward the Catamount reservoirs and Garden of Eden Meadow. Check current access and route conditions." },
+      { "#": 9, "Hike name": "Helen Hunt Falls / Silver Cascade Falls", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 0.7, "Difficulty": "Easy / Moderate", "Latitude": 38.7886, "Longitude": -104.9031, "Elevation (ft)": 7350, "Elevation gain (ft)": 360, "Shade / Shelter": "Shaded / Sheltered", "Surface / Mud Risk": "Paved / Gravel", "Dog Friendly": "Yes", "Comments / highlights": "Waterfall hike with cascades and forest scenery. Short, steep sections above the main waterfall." },
+      { "#": 10, "Hike name": "Manitou Incline", "City / area": "Manitou Springs", "Miles round-trip (approx.)": 4, "Difficulty": "Very strenuous", "Latitude": 38.8589, "Longitude": -104.9425, "Elevation (ft)": 7600, "Elevation gain (ft)": 2000, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "No", "Comments / highlights": "Approximately 2,000 feet of elevation gain in less than one mile; descend via Barr Trail. Free advance reservation required. No dogs allowed." },
+      { "#": 11, "Hike name": "Mount Herman Trail", "City / area": "Monument", "Miles round-trip (approx.)": 4.3, "Difficulty": "Moderate", "Latitude": 39.0817, "Longitude": -104.9264, "Elevation (ft)": 8800, "Elevation gain (ft)": 1400, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Panoramic views of the Front Range. Forested trail with exposed rocky sections near the top." },
+      { "#": 12, "Hike name": "St. Mary's Falls Trail", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 5.9, "Difficulty": "Moderate / Challenging", "Latitude": 38.7869, "Longitude": -104.9078, "Elevation (ft)": 8600, "Elevation gain (ft)": 1400, "Shade / Shelter": "Shaded / Sheltered", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Waterfall destination with a forested approach and significant elevation gain. Especially nice after snowmelt." },
+      { "#": 13, "Hike name": "Palmer Loop Trail", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 5.7, "Difficulty": "Moderate", "Latitude": 38.8384, "Longitude": -104.892, "Elevation (ft)": 7250, "Elevation gain (ft)": 1290, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Forested trail with rock formations, scenic overlooks, and varied foothills terrain." },
+      { "#": 14, "Hike name": "Section 16 Loop", "City / area": "Colorado Springs / Manitou Springs", "Miles round-trip (approx.)": 5.8, "Difficulty": "Moderate / Challenging", "Latitude": 38.8312, "Longitude": -104.896, "Elevation (ft)": 7300, "Elevation gain (ft)": 1300, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Popular loop with pine forests, mountain views, and substantial elevation changes." },
+      { "#": 15, "Hike name": "Heizer Trail to Cascade Mountain", "City / area": "Cascade", "Miles round-trip (approx.)": 6.3, "Difficulty": "Challenging", "Latitude": 38.8967, "Longitude": -104.9722, "Elevation (ft)": 8500, "Elevation gain (ft)": 2000, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Steep climb with approximately 2,000 feet of elevation gain and panoramic views from the upper mountain." },
+      { "#": 16, "Hike name": "Ute Valley Park Loop", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 3.5, "Difficulty": "Moderate", "Latitude": 38.9181, "Longitude": -104.8516, "Elevation (ft)": 6450, "Elevation gain (ft)": 450, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Interesting rock formations, scrub oak, pine forest, and open-space scenery." },
+      { "#": 17, "Hike name": "Mueller State Park – Cheesman Ranch Loop", "City / area": "Divide / Woodland Park area", "Miles round-trip (approx.)": 3.8, "Difficulty": "Easy / Moderate", "Latitude": 38.9042, "Longitude": -105.183, "Elevation (ft)": 9450, "Elevation gain (ft)": 525, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "No", "Comments / highlights": "Mountain meadows, forests, and opportunities to see elk, deer, and other wildlife. Good fall colors; dogs are not allowed on park trails." },
+      { "#": 18, "Hike name": "Pancake Rocks Trail", "City / area": "Near Divide / Cripple Creek", "Miles round-trip (approx.)": 6.5, "Difficulty": "Moderate / Challenging", "Latitude": 38.8344, "Longitude": -105.1376, "Elevation (ft)": 10500, "Elevation gain (ft)": 1650, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Unusual layered rock formations and mountain views. Interesting geological scenery." },
+      { "#": 19, "Hike name": "Horsethief Falls Trail", "City / area": "Near Divide", "Miles round-trip (approx.)": 2.8, "Difficulty": "Moderate", "Latitude": 38.8344, "Longitude": -105.1376, "Elevation (ft)": 10050, "Elevation gain (ft)": 680, "Shade / Shelter": "Shaded / Sheltered", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Waterfall hike through a forested canyon; a shorter mountain outing with a scenic payoff." },
+      { "#": 20, "Hike name": "Cheyenne Mountain State Park – Zook Loop", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 5.3, "Difficulty": "Moderate", "Latitude": 38.7308, "Longitude": -104.8226, "Elevation (ft)": 6150, "Elevation gain (ft)": 850, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "No", "Comments / highlights": "Rolling terrain, prairie and mountain scenery, and wildlife viewing. Note: Dogs are not permitted on Zook Loop." },
+      { "#": 21, "Hike name": "Stratton Open Space – Mesa Reservoir Loop", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 2.3, "Difficulty": "Moderate", "Latitude": 38.7939, "Longitude": -104.8724, "Elevation (ft)": 6550, "Elevation gain (ft)": 470, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Reservoir views, foothill scenery, and a pleasant forested trail." },
+      { "#": 22, "Hike name": "Rainbow Gulch Trail", "City / area": "Woodland Park area", "Miles round-trip (approx.)": 2.8, "Difficulty": "Easy / Moderate", "Latitude": 38.975, "Longitude": -104.9997, "Elevation (ft)": 9150, "Elevation gain (ft)": 280, "Shade / Shelter": "Shaded / Sheltered", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Peaceful forest walk following a creek drainage. Good for a relaxing outing and wildlife watching." },
+      { "#": 23, "Hike name": "Palmer Park – Templeton/Mesa Loop", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 3, "Difficulty": "Moderate", "Latitude": 38.8804, "Longitude": -104.7721, "Elevation (ft)": 6480, "Elevation gain (ft)": 360, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Views overlooking Colorado Springs, interesting rock formations, and a mix of open terrain and wooded trails." },
+      { "#": 24, "Hike name": "Paint Mines Interpretive Park", "City / area": "Calhan", "Miles round-trip (approx.)": 3.4, "Difficulty": "Easy", "Latitude": 39.0219, "Longitude": -104.2665, "Elevation (ft)": 6600, "Elevation gain (ft)": 300, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "No", "Comments / highlights": "Colorful geological formations, hoodoos, and eroded sandstone. Dogs are not allowed." },
+      { "#": 25, "Hike name": "Intemann Trail", "City / area": "Manitou Springs", "Miles round-trip (approx.)": 3.5, "Difficulty": "Moderate", "Latitude": 38.8427, "Longitude": -104.9031, "Elevation (ft)": 6850, "Elevation gain (ft)": 700, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Scenic trail connecting foothill areas, with views of surrounding mountains and red rocks. Distance varies by route." },
+      { "#": 26, "Hike name": "Siamese Twins Trail", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 1.0, "Difficulty": "Easy", "Latitude": 38.8697, "Longitude": -104.8886, "Elevation (ft)": 6405, "Elevation gain (ft)": 130, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Paved / Gravel", "Dog Friendly": "Yes", "Comments / highlights": "Short Garden of the Gods loop leading to a natural sandstone arch that frames Pikes Peak. Go early for parking." },
+      { "#": 27, "Hike name": "Mount Muscoco Trail", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 4.0, "Difficulty": "Moderate / Challenging", "Latitude": 38.7919, "Longitude": -104.8871, "Elevation (ft)": 8010, "Elevation gain (ft)": 1300, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Branches off the Mount Cutler Trail in North Cheyenne Cañon with a steep, rocky final climb to panoramic summit views." },
+      { "#": 28, "Hike name": "Columbine Trail", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 6.5, "Difficulty": "Moderate", "Latitude": 38.7886, "Longitude": -104.9031, "Elevation (ft)": 7480, "Elevation gain (ft)": 1600, "Shade / Shelter": "Shaded / Sheltered", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Scenic North Cheyenne Cañon trail paralleling the creek beneath steep granite walls and ponderosa pines; accessible from Lower, Mid, or Upper lots." },
+      { "#": 29, "Hike name": "Mount Buckhorn Loop", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 4.3, "Difficulty": "Moderate", "Latitude": 38.7888, "Longitude": -104.9191, "Elevation (ft)": 8340, "Elevation gain (ft)": 830, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Starts from the Upper Gold Camp / High Drive lot and loops over Mount Buckhorn with views of Pikes Peak, Cheyenne Mountain, and Mount Rosa." },
+      { "#": 30, "Hike name": "Mount Rosa via St. Mary's Falls", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 13.9, "Difficulty": "Very strenuous", "Latitude": 38.7888, "Longitude": -104.9191, "Elevation (ft)": 11500, "Elevation gain (ft)": 4200, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Major local endurance hike and 14er-training climb past St. Mary's Falls to an 11,500-ft summit with sweeping Front Range vistas." },
+      { "#": 31, "Hike name": "Red Rock Canyon Open Space – Hogback Valley & Roundup Loop", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 3.8, "Difficulty": "Moderate", "Latitude": 38.8484, "Longitude": -104.8749, "Elevation (ft)": 6835, "Elevation gain (ft)": 520, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Scenic loop tracing the eastern hogback ridge and red rock formations, offering open views of Cheyenne Mountain and Pikes Peak." },
+      { "#": 32, "Hike name": "Bear Creek Regional Park East Loop", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 2.2, "Difficulty": "Easy", "Latitude": 38.8216, "Longitude": -104.8535, "Elevation (ft)": 6350, "Elevation gain (ft)": 155, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Gentle creekside cottonwoods and rolling meadow paths with views of Pikes Peak and Cheyenne Mountain. (Note: dogs prohibited on adjacent Nature Center trails.)" },
+      { "#": 33, "Hike name": "Pulpit Rock Loop (Austin Bluffs Open Space)", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 3.2, "Difficulty": "Easy / Moderate", "Latitude": 38.9186, "Longitude": -104.8140, "Elevation (ft)": 6620, "Elevation gain (ft)": 500, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Urban open-space hike ascending sandstone bluffs via the Enlightenment Trail steps and Spine Trail for wide city and Front Range views." },
+      { "#": 34, "Hike name": "Blodgett Peak Trail", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 4.0, "Difficulty": "Very strenuous", "Latitude": 38.9490, "Longitude": -104.8862, "Elevation (ft)": 9425, "Elevation gain (ft)": 2350, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Steep, unmaintained upper climb with loose scree and light scrambling to a prominent Rampart Range summit above the Air Force Academy." },
+      { "#": 35, "Hike name": "Cheyenne Mountain State Park – Blackmer Loop", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 3.6, "Difficulty": "Easy / Moderate", "Latitude": 38.7316, "Longitude": -104.8315, "Elevation (ft)": 6400, "Elevation gain (ft)": 475, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "No", "Comments / highlights": "Foothill transition-zone loop through scrub oak, ponderosa pine, and meadows with close-up views of Cheyenne Mountain. State park pass required; dogs prohibited." },
+      { "#": 36, "Hike name": "Cheyenne Mountain State Park – Dixon Trail to Robber's Roost", "City / area": "Colorado Springs", "Miles round-trip (approx.)": 16.0, "Difficulty": "Very strenuous", "Latitude": 38.7316, "Longitude": -104.8315, "Elevation (ft)": 9400, "Elevation gain (ft)": 3300, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "No", "Comments / highlights": "Marathon-length climb up the eastern flank of Cheyenne Mountain through three ecosystems; hikers only past 2.5 miles. State park pass required; dogs prohibited." },
+      { "#": 37, "Hike name": "Barr Trail to Barr Camp", "City / area": "Manitou Springs", "Miles round-trip (approx.)": 13.1, "Difficulty": "Very strenuous", "Latitude": 38.8557, "Longitude": -104.9335, "Elevation (ft)": 10200, "Elevation gain (ft)": 3650, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Classic half-way hike up Pikes Peak via the steep switchbacks (\"the W's\") to historic Barr Camp. Paid parking or shuttle required; dogs on leash." },
+      { "#": 38, "Hike name": "Red Mountain Trail", "City / area": "Manitou Springs", "Miles round-trip (approx.)": 2.5, "Difficulty": "Moderate", "Latitude": 38.8549, "Longitude": -104.9226, "Elevation (ft)": 7375, "Elevation gain (ft)": 945, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Switchbacking climb above Manitou Springs to the ruins of an early-1900s incline pavilion with views of Garden of the Gods and Red Rock Canyon." },
+      { "#": 39, "Hike name": "Cameron Cone", "City / area": "Manitou Springs", "Miles round-trip (approx.)": 7.8, "Difficulty": "Very strenuous", "Latitude": 38.8557, "Longitude": -104.9335, "Elevation (ft)": 10705, "Elevation gain (ft)": 4200, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Steep, rugged, lightly marked backcountry climb from the Barr Trail area with Class 2 ridge scrambling and dramatic Pikes Peak views." },
+      { "#": 40, "Hike name": "Catamount Falls via Thomas Trail", "City / area": "Green Mountain Falls", "Miles round-trip (approx.)": 2.8, "Difficulty": "Moderate", "Latitude": 38.9350, "Longitude": -105.0169, "Elevation (ft)": 8300, "Elevation gain (ft)": 560, "Shade / Shelter": "Shaded / Sheltered", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Scenic mountain-town loop visiting both Crystal Falls and Catamount Falls in dense forest. Park at Gazebo Lake (no parking at residential trailheads)." },
+      { "#": 41, "Hike name": "Pikes Peak via Devil's Playground (from The Crags)", "City / area": "Near Divide", "Miles round-trip (approx.)": 13.5, "Difficulty": "Very strenuous", "Latitude": 38.8713, "Longitude": -105.1201, "Elevation (ft)": 14115, "Elevation gain (ft)": 4300, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Shorter, less-crowded western summit route up America's Mountain (14,115 ft) across alpine tundra. Seasonal winter gate on FR 383 adds mileage." },
+      { "#": 42, "Hike name": "Raspberry Mountain Trail", "City / area": "Near Divide / Woodland Park area", "Miles round-trip (approx.)": 5.1, "Difficulty": "Moderate", "Latitude": 38.8980, "Longitude": -105.1226, "Elevation (ft)": 10605, "Elevation gain (ft)": 1010, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Follows the Ring the Peak Trail before climbing to a boulder-topped summit with 360-degree views of Pikes Peak, The Crags, and the Sawatch Range." },
+      { "#": 43, "Hike name": "Sentinel Point via Horsethief Park", "City / area": "Near Divide / Cripple Creek", "Miles round-trip (approx.)": 7.7, "Difficulty": "Challenging", "Latitude": 38.8357, "Longitude": -105.1361, "Elevation (ft)": 12527, "Elevation gain (ft)": 2730, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Climbs through Horsethief Park meadows and high alpine boulder fields to the second-highest summit in the Pikes Peak massif; GPS recommended." },
+      { "#": 44, "Hike name": "Dome Rock Loop (Dome Rock SWA)", "City / area": "Near Divide", "Miles round-trip (approx.)": 10.5, "Difficulty": "Moderate / Challenging", "Latitude": 38.8398, "Longitude": -105.1735, "Elevation (ft)": 9640, "Elevation gain (ft)": 1800, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "No", "Comments / highlights": "Secluded loop past Jackrabbit Lodge ruins, beaver ponds, and granite domes. Open Jul 16–Nov 30 only; SWA pass/license required; no dogs." },
+      { "#": 45, "Hike name": "Mueller State Park – Cahill Pond & Grouse Mountain Loop", "City / area": "Divide / Woodland Park area", "Miles round-trip (approx.)": 2.6, "Difficulty": "Easy / Moderate", "Latitude": 38.9044, "Longitude": -105.1837, "Elevation (ft)": 9820, "Elevation gain (ft)": 410, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "No", "Comments / highlights": "Aspen-filled loop past historic Cahill Cabin, a quiet mountain pond, and the park's highest viewpoint. State park pass required; dogs prohibited." },
+      { "#": 46, "Hike name": "Florissant Fossil Beds – Petrified Forest & Hornbek Loop", "City / area": "Florissant / near Divide", "Miles round-trip (approx.)": 3.9, "Difficulty": "Easy / Moderate", "Latitude": 38.9137, "Longitude": -105.2855, "Elevation (ft)": 8600, "Elevation gain (ft)": 320, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Paved / Gravel", "Dog Friendly": "No", "Comments / highlights": "Combines giant 34-million-year-old petrified redwood stumps with wildflower meadows and the 1878 Hornbek Homestead. Park fee required; no dogs on trails." },
+      { "#": 47, "Hike name": "Manitou Lake Loop", "City / area": "Woodland Park area", "Miles round-trip (approx.)": 2.0, "Difficulty": "Easy", "Latitude": 39.0885, "Longitude": -105.0977, "Elevation (ft)": 7780, "Elevation gain (ft)": 125, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Paved / Gravel", "Dog Friendly": "Yes", "Comments / highlights": "Flat, family-friendly shoreline and Trout Creek walk under ponderosa pines with views of Pikes Peak. USFS day-use fee applies; dogs on leash (not in water)." },
+      { "#": 48, "Hike name": "Mule Creek North Trail", "City / area": "Woodland Park", "Miles round-trip (approx.)": 3.5, "Difficulty": "Easy / Moderate", "Latitude": 39.0439, "Longitude": -105.0810, "Elevation (ft)": 8570, "Elevation gain (ft)": 570, "Shade / Shelter": "Shaded / Sheltered", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Quiet Pike National Forest singletrack just north of Woodland Park winding through pine and aspen woods." },
+      { "#": 49, "Hike name": "Palmer Lake Reservoir Trail", "City / area": "Palmer Lake / Monument", "Miles round-trip (approx.)": 4.1, "Difficulty": "Moderate", "Latitude": 39.1233, "Longitude": -104.9118, "Elevation (ft)": 7950, "Elevation gain (ft)": 700, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Paved / Gravel", "Dog Friendly": "No", "Comments / highlights": "Steady foothill climb to two scenic mountain reservoirs in the Rampart Range. Parking fee applies; dogs strictly prohibited (town watershed)." },
+      { "#": 50, "Hike name": "Spruce Mountain Open Space Loop", "City / area": "Palmer Lake / Larkspur", "Miles round-trip (approx.)": 5.5, "Difficulty": "Easy / Moderate", "Latitude": 39.1690, "Longitude": -104.8753, "Elevation (ft)": 7620, "Elevation gain (ft)": 600, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Climbs to a flat mesa-top loop with sweeping overlooks of Pikes Peak, the Front Range, and Greenland Open Space." },
+      { "#": 51, "Hike name": "Mount Dewey Trail", "City / area": "Green Mountain Falls", "Miles round-trip (approx.)": 2.2, "Difficulty": "Moderate", "Latitude": 38.9381, "Longitude": -105.0188, "Elevation (ft)": 8460, "Elevation gain (ft)": 770, "Shade / Shelter": "Exposed / Open", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Switchbacks up the preserved town backdrop to a wooden \"Spiritual Platform\" deck and summit views overlooking Gazebo Lake and Ute Pass. Park in town off Olathe St/Ute Pass Ave (no parking at Myrtle St trailhead)." },
+      { "#": 52, "Hike name": "Bratton–Catamount Loop", "City / area": "Green Mountain Falls", "Miles round-trip (approx.)": 4.1, "Difficulty": "Moderate / Challenging", "Latitude": 38.9357, "Longitude": -105.0350, "Elevation (ft)": 8460, "Elevation gain (ft)": 1135, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Scenic western perimeter loop continuing from Mount Dewey along the 1.7-mile Bratton Trail to the lower Catamount Trail, descending past a cascade to Hondo Ave and town." },
+      { "#": 53, "Hike name": "Red Butte Recreation Area – Pittman & Skyspace Loop", "City / area": "Green Mountain Falls", "Miles round-trip (approx.)": 2.5, "Difficulty": "Easy", "Latitude": 38.9335, "Longitude": -105.0126, "Elevation (ft)": 8300, "Elevation gain (ft)": 500, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Dirt / Clay", "Dog Friendly": "Yes", "Comments / highlights": "Explores the east side of town via Lower Turrell and Pittman trails to the James Turrell Green Mountain Falls Skyspace and ridge views over Gazebo Lake. (Shorter 1.6-mi route from Joyland Church; service animals only inside Skyspace.)" },
+      { "#": 54, "Hike name": "H.B. Wallace Reserve – Castle Rock Loop", "City / area": "Green Mountain Falls", "Miles round-trip (approx.)": 2.0, "Difficulty": "Moderate", "Latitude": 38.9267, "Longitude": -105.0094, "Elevation (ft)": 8400, "Elevation gain (ft)": 610, "Shade / Shelter": "Shaded / Sheltered", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "95-acre forested open-space preserve on the south side of town featuring interconnected trails (Wallace, Bear, Elk Root, Fat Man's Squeeze) and a steep climb to Castle Rock's granite overlook." },
+      { "#": 55, "Hike name": "Mount Esther Trail #754", "City / area": "Green Mountain Falls / Chipita Park", "Miles round-trip (approx.)": 6.2, "Difficulty": "Moderate / Challenging", "Latitude": 38.9174, "Longitude": -104.9970, "Elevation (ft)": 9310, "Elevation gain (ft)": 1460, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Rocky / Granite", "Dog Friendly": "Yes", "Comments / highlights": "Steep Pike National Forest switchbacks with wooden steps climb ~1,000 ft in the first mile before leveling into aspen groves, alpine meadows, and Rampart Range/Ute Pass views along Ring the Peak. Very limited trailhead parking." },
+      { "#": 56, "Hike name": "Ute Pass Regional Trail (Green Mountain Falls – Chipita Park)", "City / area": "Green Mountain Falls / Chipita Park", "Miles round-trip (approx.)": 4.0, "Difficulty": "Easy", "Latitude": 38.9344, "Longitude": -105.0160, "Elevation (ft)": 7800, "Elevation gain (ft)": 280, "Shade / Shelter": "Partial Shade", "Surface / Mud Risk": "Paved / Gravel", "Dog Friendly": "Yes", "Comments / highlights": "Gentle creekside and foothills route starting near Gazebo Lake / Wallace Reserve and heading east along Fountain Creek through Chipita Park toward Cascade. Part of the American Discovery Trail." }
     ];
 
     let hikesData = [];
@@ -1244,14 +1268,17 @@
           : "";
 
         const rankPrefix = pickRank ? `Pick #${pickRank} • ` : (listRank ? `#${listRank} ` : "");
+        const elevText = hike.elevFt !== null ? `${hike.elevFt.toLocaleString()} ft` : "";
+        const gainText = hike.elevGainFt !== null ? ` • ↕ ${hike.elevGainFt.toLocaleString()} ft gain/loss` : "";
+
         const popupHtml = `
           <div style="min-width:225px; font-family:-apple-system,sans-serif; font-size:13px;">
             <strong style="color:#11402e; font-size:14px;">${rankPrefix}${escapeHtml(hike.name)}</strong><br/>
-            <span style="color:#526773;">${escapeHtml(hike.area)} • ${hike.elevFt ? hike.elevFt.toLocaleString() + " ft" : ""} • ${hike.miles} mi</span>
+            <span style="color:#526773;">${escapeHtml(hike.area)} • ${elevText}${gainText} • ${hike.miles} mi</span>
             ${weatherLine}
             <div style="margin-top:7px; display:flex; flex-wrap:wrap; gap:8px;">
               <a href="${gmapsUrl}" target="_blank" rel="noopener" style="color:#1d70b8; font-weight:700; text-decoration:none;">🧭 Google Maps ↗</a>
-              <a href="${alltrailsUrl}" target="_blank" rel="noopener" style="color:#1b5e43; font-weight:700; text-decoration:none;">🥾 AllTrails ↗</a>
+              <a href="${alltrailsUrl}" target="_blank" rel="noopener" style="color:#1b5e43; font-weight:700; text-decoration:none;">AllTrails ↗</a>
               <a href="https://trails.colorado.gov/" target="_blank" rel="noopener" style="color:#d45b33; font-weight:700; text-decoration:none;">🌲 COTREX ↗</a>
             </div>
           </div>
@@ -1293,24 +1320,36 @@
     }
 
     function normalizeRow(raw, idx) {
-      const getVal = (keys) => {
-        for (const k of Object.keys(raw)) {
-          const clean = k.trim().toLowerCase();
-          for (const target of keys) {
-            if (clean === target || clean.includes(target)) return raw[k];
+      const getVal = (keys, exclude = []) => {
+        const entries = Object.entries(raw);
+        for (const target of keys) {
+          for (const [k, v] of entries) {
+            const clean = k.trim().toLowerCase();
+            if (exclude.some(ex => clean.includes(ex))) continue;
+            if (clean === target) return v;
+          }
+        }
+        for (const target of keys) {
+          for (const [k, v] of entries) {
+            const clean = k.trim().toLowerCase();
+            if (exclude.some(ex => clean.includes(ex))) continue;
+            if (clean.includes(target)) return v;
           }
         }
         return "";
       };
 
+      const parseNum = (v) => parseFloat(String(v ?? "").replace(/,/g, "").trim());
+
       const name = String(getVal(["hike name", "name", "trail"]) || `Hike ${idx + 1}`).trim();
-      const id = getVal(["#"]) || idx + 1;
+      const id = String(getVal(["#"]) || idx + 1);
       const area = String(getVal(["city / area", "city", "area"]) || "").trim();
-      const miles = parseFloat(getVal(["miles", "distance"])) || 0;
+      const miles = parseNum(getVal(["miles", "distance"])) || 0;
       const difficulty = String(getVal(["difficulty"]) || "Moderate").trim();
-      const lat = parseFloat(getVal(["latitude", "lat"]));
-      const lon = parseFloat(getVal(["longitude", "lon", "lng"]));
-      const elev = parseFloat(getVal(["elevation", "elev"]));
+      const lat = parseNum(getVal(["latitude", "lat"]));
+      const lon = parseNum(getVal(["longitude", "lon", "lng"]));
+      const elev = parseNum(getVal(["elevation (ft)", "elevation", "elev"], ["gain", "loss", "change"]));
+      const elevGain = parseNum(getVal(["elevation gain (ft)", "elevation gain", "elev gain", "gain", "elevation loss", "elevation change"]));
       const shade = String(getVal(["shade", "shelter", "exposure"]) || "Partial Shade").trim();
       const surface = String(getVal(["surface", "mud"]) || "Dirt / Clay").trim();
       const dogRaw = String(getVal(["dog", "pet"]) || "").trim().toLowerCase();
@@ -1333,6 +1372,7 @@
         lat: Number.isFinite(lat) ? lat : null,
         lon: Number.isFinite(lon) ? lon : null,
         elevFt: Number.isFinite(elev) ? elev : null,
+        elevGainFt: Number.isFinite(elevGain) ? elevGain : null,
         shade,
         surface,
         dogFriendly,
@@ -1343,6 +1383,7 @@
     function loadHikes(rawRows, label, showCount = true) {
       hikesData = rawRows.map((r, i) => normalizeRow(r, i)).filter(h => h.name);
       lastFetchData = null;
+
       const saved = loadSavedSkipped();
       const validIds = new Set(hikesData.map(h => String(h.id)));
       skippedIds = new Set([...saved].filter(id => validIds.has(id)));
@@ -1419,6 +1460,7 @@
       statusBanner.className = `status-banner ${type}`;
       statusBanner.textContent = msg;
     }
+
     function hideBanner() {
       statusBanner.className = "status-banner";
       statusBanner.textContent = "";
@@ -1586,7 +1628,7 @@
         pos.push(`Light winds (${Math.round(gusts)} mph gusts)`);
       }
 
-      // 4. Recent 3-day moisture -> Mud & Ice (no extra bonus for paved; avoiding mud penalty is enough)
+      // 4. Recent 3-day moisture -> Mud & Ice
       if (prevPrecip3d >= 0.35 || prevSnow3d >= 2.0) {
         if (isDirt) {
           score -= 14;
@@ -1609,7 +1651,7 @@
       const iceRisk = (elev >= 8500 && (tMin <= 26 || prevSnow3d >= 1.0)) ||
                       (isShaded && tMin <= 28 && (prevSnow3d >= 0.4 || prevPrecip3d >= 0.12 || month === 12 || month <= 3));
       if (iceRisk) {
-        alerts.push("🧊 Ice / packed snow likely on trail");
+        alerts.push("❄️ Ice / packed snow likely on trail");
         if (elev >= 9500 && tMax < 40) score -= 5;
       }
 
@@ -1634,8 +1676,7 @@
         score -= 8;
         alerts.push("🚧 Rampart Range Rd has winter gate closures; check access");
       }
-      if ((nameLow.includes("seven bridges") || nameLow.includes("st. mary") || nameLow.includes("helen hunt") || nameLow.includes("horsethief")) &&
-          (month >= 11 || month <= 4) && tMin <= 30) {
+      if ((nameLow.includes("seven bridges") || nameLow.includes("st. mary") || nameLow.includes("helen hunt") || nameLow.includes("horsethief")) && (month >= 11 || month <= 4) && tMin <= 30) {
         alerts.push("❄️ Shaded canyon loses sun early & holds ice even on warm town days");
       }
       if (elev >= 9000) {
@@ -1644,6 +1685,7 @@
 
       const rawScore = Math.round(score);
       const finalScore = Math.max(0, Math.min(100, rawScore));
+
       return {
         date: daily.time[dayIdx],
         dow,
@@ -1859,7 +1901,6 @@
         const stripHtml = dayResults.map(d => `
           <div class="day-cell heat-${scoreTier(d.score)} ${d.date === bestDay.date ? 'is-best' : ''} ${!d.isAllowed ? 'is-off' : ''}" title="${escapeHtml(d.wmo.text)}${!d.isAllowed ? ' (Day marked unavailable)' : ''}">
             <span class="d-name">${escapeHtml(formatShortDay(d.date))}</span>
-            <span class="d-score">${d.score}</span>
             <span class="d-temp">${Math.round(d.tMax)}°</span>
           </div>
         `).join("");
@@ -1880,7 +1921,8 @@
             <div class="winner-body">
               <div class="meta-tags">
                 <span class="tag">📍 ${escapeHtml(hike.area)}</span>
-                <span class="tag">⛰️ ${hike.elevFt ? hike.elevFt.toLocaleString() + " ft" : "N/A"}</span>
+                <span class="tag" title="Trailhead / high point elevation">⛰️ ${hike.elevFt !== null ? hike.elevFt.toLocaleString() + " ft" : "N/A"}</span>
+                <span class="tag" title="Total elevation gained or lost over the hike (ft)">↕️ ${hike.elevGainFt !== null ? hike.elevGainFt.toLocaleString() + " ft gain/loss" : "N/A"}</span>
                 <span class="tag">🥾 ${hike.miles} mi</span>
                 <span class="diff-badge diff-${hike.diffRank}">${escapeHtml(hike.difficulty)}</span>
                 <span class="tag">${escapeHtml(hike.shade)}</span>
@@ -1905,15 +1947,15 @@
               ${alertsHtml}
 
               <div class="quick-links">
-                <button class="btn btn-sm btn-map" type="button" onclick="focusHikeOnMap('${escapeHtml(hike.id)}')">📍 Show on Map</button>
+                <button class="btn btn-sm btn-map" type="button" onclick="focusHikeOnMap('${escapeHtml(hike.id)}')">🔍 Show on Map</button>
                 <button class="btn btn-sm btn-skip" type="button" onclick="skipHikeFromResults('${escapeHtml(hike.id)}')" title="Hide this trail and show the next best pick">✓ Done / Skip</button>
-                <a class="btn btn-sm btn-link-green" href="${alltrailsUrl}" target="_blank" rel="noopener">🥾 AllTrails ↗</a>
+                <a class="btn btn-sm btn-link-green" href="${alltrailsUrl}" target="_blank" rel="noopener">AllTrails ↗</a>
                 <a class="btn btn-sm btn-link-orange" href="https://trails.colorado.gov/" target="_blank" rel="noopener">🌲 COTREX ↗</a>
                 <a class="btn btn-sm btn-ghost" href="${gmapsUrl}" target="_blank" rel="noopener">🧭 Directions ↗</a>
               </div>
 
               <div>
-                <div style="font-size:0.74rem; font-weight:800; color:var(--muted); margin-bottom:5px; text-transform:uppercase;">7-Day Score &amp; High Temp</div>
+                <div style="font-size:0.74rem; font-weight:800; color:var(--muted); margin-bottom:5px; text-transform:uppercase;">7-Day High Temps</div>
                 <div class="week-strip">${stripHtml}</div>
               </div>
 
@@ -1927,6 +1969,7 @@
         const { hike, bestDay } = item;
         const note = bestDay.neg[0] || bestDay.pos[0] || "";
         const tier = scoreTier(bestDay.score);
+
         return `
           <tr>
             <td><strong>#${idx + 1}</strong></td>
@@ -1934,14 +1977,14 @@
               <strong>${escapeHtml(hike.name)}</strong><br />
               <small style="color:var(--muted);">${escapeHtml(hike.area)} • <span class="diff-badge diff-${hike.diffRank}">${escapeHtml(hike.difficulty)}</span></small>
             </td>
-            <td>${hike.elevFt ? hike.elevFt.toLocaleString() + " ft" : "-"}<br /><small style="color:var(--muted);">${hike.miles} mi</small></td>
+            <td>${hike.elevFt !== null ? hike.elevFt.toLocaleString() + " ft" : "-"}<br /><small style="color:var(--muted);">${hike.elevGainFt !== null ? "↕ " + hike.elevGainFt.toLocaleString() + " ft • " : ""}${hike.miles} mi</small></td>
             <td><span class="score-chip ${tier}">${bestDay.score}/100</span></td>
             <td>${escapeHtml(formatDisplayDate(bestDay.date))}<br /><small style="color:var(--muted);">Sunset ${escapeHtml(bestDay.sunsetStr)}</small></td>
             <td>${bestDay.wmo.icon} ${Math.round(bestDay.tMax)}°/${Math.round(bestDay.tMin)}°F <small style="color:var(--muted);">(Feels ${Math.round(bestDay.appMax)}°)</small><br /><small style="color:var(--muted);">Gusts ${Math.round(bestDay.gusts)} mph • ${bestDay.precipProb}%</small></td>
             <td><small>${escapeHtml(note)}</small></td>
             <td>
               <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                <button class="btn btn-sm btn-map" type="button" onclick="focusHikeOnMap('${escapeHtml(hike.id)}')">📍 Map</button>
+                <button class="btn btn-sm btn-map" type="button" onclick="focusHikeOnMap('${escapeHtml(hike.id)}')">🔍 Map</button>
                 <button class="btn btn-sm btn-skip" type="button" onclick="skipHikeFromResults('${escapeHtml(hike.id)}')" title="Skip trail">✓ Skip</button>
               </div>
             </td>
@@ -1978,7 +2021,6 @@
     presetAnyDay.addEventListener("click", () => {
       dayPillsContainer.querySelectorAll("input[type='checkbox']").forEach(cb => { cb.checked = true; });
     });
-
     presetWeekends.addEventListener("click", () => {
       dayPillsContainer.querySelectorAll("input[type='checkbox']").forEach(cb => {
         const val = Number(cb.value);
@@ -2020,7 +2062,8 @@
     startDateInput.value = toIsoLocal(new Date());
     updateDateHint();
     initMap();
-    loadHikes(DEFAULT_HIKES, "Top 25 Hiking Trails for Colorado Springs Area", false);
+    loadHikes(DEFAULT_HIKES, "56 Pikes Peak & Front Range Hiking Trails", false);
   </script>
 </body>
 </html>
+```
